@@ -78,26 +78,54 @@ export function LeadsInbox({ initialLeads }: { initialLeads: any[] }) {
   };
 
   const exportCSV = () => {
-    const headers = ["Name", "Email", "Phone", "Project Type", "Budget", "Message", "UTM Source", "Status", "Date"];
+    // Quote every cell, double any quotes inside, and neutralise values Excel would run as formulas
+    // (a visitor could type "=..." into the form).
+    const cell = (value: unknown) => {
+      let text = value == null ? "" : String(value);
+      if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+    const istDate = (d: string | Date) =>
+      new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
+
+    const headers = [
+      "Date (IST)",
+      "Name",
+      "Phone",
+      "Email",
+      "Project Type",
+      "Budget",
+      "Message",
+      "Status",
+      "Source",
+      "Campaign",
+      "Notes / Ad details",
+      "Lead ID",
+    ];
     const rows = leads.map((l) => [
-      `"${l.name}"`,
-      `"${l.email}"`,
-      `"${l.phone || ""}"`,
-      `"${l.projectType}"`,
-      `"${l.budgetRange || ""}"`,
-      `"${l.message.replace(/"/g, '""')}"`,
-      `"${l.utmSource || ""}"`,
-      `"${l.status}"`,
-      `"${new Date(l.createdAt).toISOString()}"`,
+      istDate(l.createdAt),
+      l.name,
+      l.phone,
+      l.email,
+      l.projectType,
+      l.budgetRange,
+      l.message,
+      l.status,
+      l.utmSource,
+      l.utmCampaign,
+      l.notes,
+      l.id,
     ]);
 
-    const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const csvContent = [headers, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+    // The BOM makes Excel read the file as UTF-8, so ₹ and non-English names show correctly.
+    const blob = new Blob([String.fromCharCode(0xfeff) + csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
     link.download = `leads_export_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
+    URL.revokeObjectURL(url);
   };
 
   const filteredLeads = leads.filter((l) => {
