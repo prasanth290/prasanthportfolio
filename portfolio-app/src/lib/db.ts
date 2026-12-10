@@ -105,7 +105,7 @@ export const getSafeProjectBySlug = cache(async (slug: string) => {
 });
 
 export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
-  contact_email: "prasanth.dev.studio@gmail.com",
+  contact_email: "prasanthofficial08@gmail.com",
   contact_phone: DEFAULT_PHONE,
   whatsapp_number: DEFAULT_PHONE,
   whatsapp_message: DEFAULT_WHATSAPP_MESSAGE,
@@ -113,7 +113,7 @@ export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
   privacy_policy_custom_notes: "",
   github_url: "",
   linkedin_url: "",
-  notification_email: "prasanth.dev.studio@gmail.com",
+  notification_email: "prasanthofficial08@gmail.com",
   resume_url: "",
   meta_title: "Website Design & Google Ads for Businesses in Chennai | Prasanth",
   meta_description:
@@ -172,7 +172,7 @@ I keep your personal information only as long as needed for the purposes in this
 I use reasonable technical and organisational measures to protect your information, such as HTTPS encryption and restricted access. However, no method of transmission over the internet is 100% secure, so I cannot guarantee absolute security.
 
 #### 8. Your Rights
-Under applicable laws, including India's Digital Personal Data Protection Act, 2023, you may have the right to access, correct, update, or request deletion of your personal data, and to withdraw your consent at any time. To exercise these rights, email me at [prasanth.dev.studio@gmail.com](mailto:prasanth.dev.studio@gmail.com).
+Under applicable laws, including India's Digital Personal Data Protection Act, 2023, you may have the right to access, correct, update, or request deletion of your personal data, and to withdraw your consent at any time. To exercise these rights, email me at [prasanthofficial08@gmail.com](mailto:prasanthofficial08@gmail.com).
 
 #### 9. Children's Privacy
 This Website is not directed at children under 18, and I do not knowingly collect personal information from them. If you believe a child has given me their data, contact me and I will delete it.
@@ -186,7 +186,7 @@ I may update this policy from time to time. The "Last updated" date at the top s
 #### 12. Contact Me
 If you have any questions about this Privacy Policy, contact:
 - **Prasanth – Web Developer**
-- **Email:** [prasanth.dev.studio@gmail.com](mailto:prasanth.dev.studio@gmail.com)
+- **Email:** [prasanthofficial08@gmail.com](mailto:prasanthofficial08@gmail.com)
 - **Phone:** ${DEFAULT_PHONE}
 - **Location:** Chennai, Tamil Nadu, India`,
 };
@@ -267,7 +267,7 @@ I may update these Terms from time to time. The "Last updated" date shows the la
 #### 16. Contact
 If you have any questions about these Terms, contact:
 - **Prasanth – Web Developer**
-- **Email:** [prasanth.dev.studio@gmail.com](mailto:prasanth.dev.studio@gmail.com)
+- **Email:** [prasanthofficial08@gmail.com](mailto:prasanthofficial08@gmail.com)
 - **Phone:** ${DEFAULT_PHONE}
 - **Location:** Chennai, Tamil Nadu, India`,
 };

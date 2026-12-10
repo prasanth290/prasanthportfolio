@@ -9,7 +9,7 @@ export function getContactLinks(settings: Record<string, string>, whatsappMessag
   const callPhone = settings.contact_phone || phone;
   const waDigits = phone.replace(/\D/g, "");
   const message = whatsappMessage || settings.whatsapp_message || DEFAULT_WHATSAPP_MESSAGE;
-  const email = settings.contact_email || "prasanth.dev.studio@gmail.com";
+  const email = settings.contact_email || "prasanthofficial08@gmail.com";
 
   return {
     phone: callPhone,

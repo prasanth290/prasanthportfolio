@@ -18,7 +18,7 @@ export default async function TermsPage() {
   const page = (await getSafePageBySlug("terms")) || DEFAULT_TERMS_PAGE;
   const settings = await getSafeSiteSettings();
 
-  const developerEmail = settings.contact_email || "prasanth.dev.studio@gmail.com";
+  const developerEmail = settings.contact_email || "prasanthofficial08@gmail.com";
   const developerPhone = settings.contact_phone || settings.whatsapp_number || DEFAULT_PHONE;
 
   return (

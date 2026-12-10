@@ -11,16 +11,41 @@ A premium freelance web development studio and portfolio website built with **Ne
 
 ## Getting Started
 
-```bash
+```powershell
 # Install dependencies
 npm install
 
-# Run database setup & seed
+# Copy .env.example to .env and fill in DATABASE_URL, DIRECT_URL and JWT_SECRET
+# (Supabase -> Connect -> ORMs -> Prisma). In the URLs, write "!" in the password as %21.
+
+# Create any missing tables (only adds; never use --accept-data-loss on the live database)
 npx prisma db push
-npx tsx prisma/seed.ts
 
 # Launch local development server
 npm run dev
 ```
 
-Admin Login: `/admin/login` (`admin@devstudio.com` / `admin123`)
+## Admin login
+
+Admin panel: `/admin/login`. The old `admin@devstudio.com` / `admin123` login is removed and blocked.
+
+To set or reset the admin login (also fills default Privacy/Terms pages and settings, without overwriting existing ones):
+
+```powershell
+$env:ADMIN_EMAIL = "you@example.com"
+$env:ADMIN_PASSWORD = "at-least-12-characters"
+npm run seed
+Remove-Item Env:ADMIN_PASSWORD
+```
+
+Using a new email creates a new admin; the old one is not deleted automatically (except `admin@devstudio.com`).
+
+## Production (Vercel)
+
+Set these in Vercel -> Project -> Settings -> Environment Variables, one plain value each (no quotes, no `NAME=`):
+
+- `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET` (required)
+- `NEXT_PUBLIC_SITE_URL` (your domain)
+- `RESEND_API_KEY`, `RESEND_FROM` (lead email alerts)
+
+Ad tracking IDs (GA4, Google Ads, Meta Pixel), the lead notification email, and the site title are set in Admin -> Settings.

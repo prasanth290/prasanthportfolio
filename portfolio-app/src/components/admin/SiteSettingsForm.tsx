@@ -9,7 +9,7 @@ import { Save, Loader2, CheckCircle2, AlertCircle, Settings, Globe, Phone, Shiel
 export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<string, string> }) {
   const router = useRouter();
   const [settings, setSettings] = useState({
-    contact_email: initialSettings.contact_email || "prasanth.dev.studio@gmail.com",
+    contact_email: initialSettings.contact_email || "prasanthofficial08@gmail.com",
     contact_phone: initialSettings.contact_phone || DEFAULT_PHONE,
     whatsapp_number: initialSettings.whatsapp_number || initialSettings.contact_phone || DEFAULT_PHONE,
     whatsapp_message:
@@ -19,16 +19,16 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
     privacy_policy_custom_notes: initialSettings.privacy_policy_custom_notes || "",
     github_url: initialSettings.github_url || "",
     linkedin_url: initialSettings.linkedin_url || "",
-    notification_email: initialSettings.notification_email || "prasanth.dev.studio@gmail.com",
+    notification_email: initialSettings.notification_email || "prasanthofficial08@gmail.com",
     resume_url: initialSettings.resume_url || "/Prasanth_Developer_Capabilities.pdf",
     stat_experience_years: initialSettings.stat_experience_years || "3+ Yrs",
     stat_projects_delivered: initialSettings.stat_projects_delivered || "12+",
     stat_live_demos: initialSettings.stat_live_demos || "4+",
     stat_code_ownership: initialSettings.stat_code_ownership || "100%",
-    meta_title: initialSettings.meta_title || "Prasanth | Custom Web Development & Business Software Studio",
+    meta_title: initialSettings.meta_title || "Website Design & Google Ads for Businesses in Chennai | Prasanth",
     meta_description:
       initialSettings.meta_description ||
-      "High-converting custom web apps, Rental Management Systems, and Inventory Tracking solutions built for modern businesses.",
+      "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.",
     ga4_id: initialSettings.ga4_id || "",
     meta_pixel_id: initialSettings.meta_pixel_id || "",
     google_ads_id: initialSettings.google_ads_id || "",

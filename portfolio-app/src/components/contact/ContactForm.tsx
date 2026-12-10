@@ -53,6 +53,8 @@ function ContactFormInner({ defaultProjectType, source, submitLabel }: ContactFo
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // When the form appeared: bots submit instantly, people take a few seconds.
+  const [startedAt] = useState(() => Date.now());
 
   // Remember ad click IDs for the session so they survive clicking around before submitting.
   useEffect(() => {
@@ -95,6 +97,7 @@ function ContactFormInner({ defaultProjectType, source, submitLabel }: ContactFo
           utmTerm: t.utm_term || "",
           gclid: t.gclid || "",
           pageUrl: typeof window !== "undefined" ? window.location.pathname : "",
+          elapsedMs: Date.now() - startedAt,
         }),
       });
 

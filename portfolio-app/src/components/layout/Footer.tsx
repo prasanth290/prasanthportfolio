@@ -32,7 +32,7 @@ export function Footer({ phone, callHref, whatsappHref, email, emailHref, linked
               </span>
             </Link>
             <p className="text-sm leading-relaxed">
-              Websites, Google &amp; Meta ads, and simple business software for businesses in Chennai and across
+              Websites, Google &amp; Meta ads, and simple software for businesses in Chennai and across
               India.
             </p>
             <p className="text-sm inline-flex items-center gap-1.5">

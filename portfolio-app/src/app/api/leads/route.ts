@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { prisma, getSafeSiteSettings } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -61,12 +61,18 @@ export async function POST(req: Request) {
       gclid,
       pageUrl,
       website_hp,
+      elapsedMs,
     } = body;
 
     // 2. Honeypot check (Bots that auto-fill all form fields will trigger this)
     if (website_hp) {
       // Silently return success to fool bots without creating database clutter
       return NextResponse.json({ success: true, leadId: "hp_blocked" });
+    }
+
+    // 2b. Too-fast check: a person needs more than 3 seconds to fill the form; bots don't.
+    if (typeof elapsedMs === "number" && elapsedMs < 3000) {
+      return NextResponse.json({ success: true, leadId: "fast_blocked" });
     }
 
     // India-first: a mobile/WhatsApp number is required, email is optional.
@@ -82,6 +88,25 @@ export async function POST(req: Request) {
     }
     if (String(name).length > 120 || String(message || "").length > 5000 || String(phone || "").length > 40) {
       return NextResponse.json({ error: "One of the fields is too long." }, { status: 400 });
+    }
+
+    // 2c. Duplicate check (stored in the database, so it works across Vercel servers):
+    // the same phone or email within 10 minutes counts once, and only 3 per day are kept.
+    const contactMatch = [
+      ...(phone ? [{ phone: String(phone) }] : []),
+      ...(email ? [{ email: String(email) }] : []),
+    ];
+    const now = Date.now();
+    const recentFromSame = await prisma.lead.findMany({
+      where: { OR: contactMatch, createdAt: { gte: new Date(now - 24 * 60 * 60 * 1000) } },
+      select: { id: true, createdAt: true },
+      orderBy: { createdAt: "desc" },
+    });
+    if (recentFromSame.length > 0) {
+      const latest = recentFromSame[0];
+      if (recentFromSame.length >= 3 || now - latest.createdAt.getTime() < 10 * 60 * 1000) {
+        return NextResponse.json({ success: true, leadId: latest.id });
+      }
     }
 
     const attributionDetails = [
@@ -110,7 +135,10 @@ export async function POST(req: Request) {
 
     // 3. Optional Email Alert (Resend integration if configured in process.env)
     const resendApiKey = process.env.RESEND_API_KEY;
-    const notificationEmail = process.env.NOTIFICATION_EMAIL || "prasanth.dev.studio@gmail.com";
+    const settings = await getSafeSiteSettings();
+    // Admin -> Settings -> Notification email wins, so it can be changed without redeploying.
+    const notificationEmail =
+      settings.notification_email || process.env.NOTIFICATION_EMAIL || settings.contact_email;
     if (resendApiKey) {
       try {
         await fetch("https://api.resend.com/emails", {

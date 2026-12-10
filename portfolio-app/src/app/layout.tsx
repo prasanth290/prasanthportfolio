@@ -21,13 +21,24 @@ export const viewport = {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://prasanthportfolio-five.vercel.app";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Website Design & Google Ads for Businesses in Chennai | Prasanth",
-    template: "%s",
-  },
-  description:
-    "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.",
+const DEFAULT_TITLE = "Website Design & Google Ads for Businesses in Chennai | Prasanth";
+const DEFAULT_DESCRIPTION =
+  "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.";
+
+// Title and description come from Admin -> Settings (SEO), falling back to the defaults above.
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSafeSiteSettings();
+  return {
+    ...baseMetadata,
+    title: {
+      default: settings.meta_title?.trim() || DEFAULT_TITLE,
+      template: "%s",
+    },
+    description: settings.meta_description?.trim() || DEFAULT_DESCRIPTION,
+  };
+}
+
+const baseMetadata: Metadata = {
   keywords: [
     "website design chennai",
     "website developer chennai",
