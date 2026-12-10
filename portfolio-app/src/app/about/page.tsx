@@ -9,7 +9,7 @@ import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 export const metadata: Metadata = {
   title: "About Prasanth | Web Developer & Performance Marketer, Chennai",
   description:
-    "I'm Prasanth — I build websites for local businesses and run the Google & Meta ads that bring them customers. Based in Chennai, working with businesses across India.",
+    "I'm Prasanth — I build websites for businesses and run the Google & Meta ads that bring them customers. Based in Chennai, working with businesses across India.",
   alternates: { canonical: "/about" },
 };
 

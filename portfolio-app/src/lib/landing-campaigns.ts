@@ -176,7 +176,7 @@ export const LANDING_CAMPAIGNS: Record<string, LandingCampaign> = {
     faqs: [
       {
         q: "How much should I spend on ads?",
-        a: "For most local businesses, ₹10,000–₹25,000/month is a good starting test. You pay Google/Meta directly from your own account — I never hold your ad money.",
+        a: "For most businesses, ₹10,000–₹25,000/month is a good starting test. You pay Google/Meta directly from your own account — I never hold your ad money.",
       },
       {
         q: "Do you guarantee a number of leads?",

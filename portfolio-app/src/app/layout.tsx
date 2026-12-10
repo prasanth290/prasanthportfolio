@@ -23,7 +23,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://prasanthportfolio-
 
 export const metadata: Metadata = {
   title: {
-    default: "Website Design & Google Ads for Local Businesses in Chennai | Prasanth",
+    default: "Website Design & Google Ads for Businesses in Chennai | Prasanth",
     template: "%s",
   },
   description:
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "website design chennai",
     "website developer chennai",
     "small business website india",
-    "google ads for local business",
+    "google ads for business",
     "clinic website design",
     "website and digital marketing chennai",
   ],
@@ -68,7 +68,7 @@ export default async function RootLayout({
         name: "Prasanth — Websites & Digital Marketing",
         url: SITE_URL,
         description:
-          "Website design, Google & Meta ads, online stores and custom business software for local businesses in Chennai and across India.",
+          "Website design, Google & Meta ads, online stores and custom business software for businesses in Chennai and across India.",
         priceRange: "₹₹",
         telephone: contact.phone,
         email: contact.email,

@@ -115,7 +115,7 @@ export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
   linkedin_url: "",
   notification_email: "prasanth.dev.studio@gmail.com",
   resume_url: "",
-  meta_title: "Website Design & Google Ads for Local Businesses in Chennai | Prasanth",
+  meta_title: "Website Design & Google Ads for Businesses in Chennai | Prasanth",
   meta_description:
     "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval.",
 };

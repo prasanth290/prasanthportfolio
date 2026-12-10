@@ -129,7 +129,7 @@ export default async function HomePage() {
             </h1>
 
             <p className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              I build fast, mobile-friendly websites for local businesses — and set up Google &amp; Meta ads so the
+              I build fast, mobile-friendly websites for businesses — and set up Google &amp; Meta ads so the
               enquiries actually come in. Fixed prices from <strong className="text-[#0a192f]">₹14,999</strong>.
             </p>
 
@@ -224,7 +224,7 @@ export default async function HomePage() {
       {/* ── Who I help ─────────────────────────────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f]">Built for Local Businesses Like Yours</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f]">Built for Businesses Like Yours</h2>
           <p className="text-sm text-slate-600">If your customers search on Google or scroll Instagram, you need to be there.</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
-export const alt = "Prasanth | Websites & Google Ads for Local Businesses";
+export const alt = "Prasanth | Websites & Google Ads for Businesses";
 export const size = {
   width: 1200,
   height: 630,
