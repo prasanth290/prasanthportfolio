@@ -23,9 +23,8 @@ import {
   KeyRound,
   CheckCircle2,
   MapPin,
-  Star,
-  Search,
-  ArrowDown,
+  PenTool,
+  Code2,
 } from "lucide-react";
 import { getSafeProjects, getSafeSiteSettings, prisma, withDbTimeout } from "@/lib/db";
 import { getContactLinks } from "@/lib/contact-links";
@@ -75,6 +74,14 @@ const SERVICES = [
     desc: "Appointment booking, billing, inventory, CRM — simple tools that replace notebooks, Excel and WhatsApp chaos.",
     from: "Quote after call",
   },
+];
+
+const HERO_PHASES = [
+  { icon: MessageCircle, title: "Discuss", desc: "Free call to understand your business and goals." },
+  { icon: PenTool, title: "Design", desc: "You see the look and layout before we build." },
+  { icon: Code2, title: "Develop", desc: "Fast, mobile-friendly site with WhatsApp & call buttons." },
+  { icon: Rocket, title: "Launch", desc: "Live on your own domain after your approval." },
+  { icon: Megaphone, title: "Grow", desc: "Google & Meta ads to bring in enquiries." },
 ];
 
 const WHY_ME = [
@@ -160,85 +167,26 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Illustration: how a customer finds you — ad → website → WhatsApp enquiry */}
-          <div className="lg:col-span-5 flex justify-center" aria-hidden="true">
-            <div className="w-full max-w-sm">
-              <p className="text-center text-xs font-bold uppercase tracking-widest text-amber-700 mb-4">
-                How customers find you
-              </p>
-
-              {/* Step 1: the ad */}
-              <div className="relative rounded-2xl bg-white border border-slate-200 shadow-lg p-4">
-                <span className="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full bg-[#0a192f] text-white text-[10px] font-bold">
-                  1 · They see your ad
-                </span>
-                <div className="flex items-center gap-2 rounded-full bg-slate-50 border border-slate-200 px-3 py-1.5 text-[11px] text-slate-500 mt-1">
-                  <Search className="w-3.5 h-3.5" /> dentist near velachery
-                </div>
-                <div className="mt-3 space-y-0.5">
-                  <div className="text-[10px] text-slate-500">
-                    <span className="font-bold text-slate-700">Sponsored</span> · smiledentalcare.in
-                  </div>
-                  <div className="text-sm font-bold text-blue-700">Smile Dental Care – Gentle Dentist in Velachery</div>
-                  <div className="text-[11px] text-slate-500">Painless treatment · Open today · Book on WhatsApp</div>
-                </div>
-                <div className="mt-2 flex gap-1.5 text-[9px] font-semibold text-slate-500">
-                  <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700">Google</span>
-                  <span className="px-2 py-0.5 rounded bg-pink-50 text-pink-700">Instagram</span>
-                  <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Facebook</span>
-                </div>
-              </div>
-
-              <div className="flex justify-center py-1.5 text-amber-500">
-                <ArrowDown className="w-5 h-5" />
-              </div>
-
-              {/* Step 2: the website */}
-              <div className="relative rounded-2xl bg-white border border-slate-200 shadow-lg p-4">
-                <span className="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full bg-[#0a192f] text-white text-[10px] font-bold">
-                  2 · They visit your website
-                </span>
-                <div className="mt-1 rounded-xl bg-gradient-to-br from-sky-100 to-amber-50 p-3 space-y-1.5">
-                  <div className="text-[13px] font-extrabold text-[#0a192f] leading-tight">Gentle dental care in Velachery</div>
-                  <div className="flex text-amber-500">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-3 h-3 fill-current" />
-                    ))}
-                  </div>
-                  <div className="flex gap-1.5 pt-0.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0a192f] text-white text-[9px] font-bold">
-                      <Phone className="w-2.5 h-2.5" /> Call Now
+          {/* Illustration: the phases of building a website */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-900/5 p-6 sm:p-7">
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-700">How I build your website</p>
+              <ol className="mt-5 space-y-5">
+                {HERO_PHASES.map((p, i) => (
+                  <li key={p.title} className="relative flex gap-4">
+                    {i < HERO_PHASES.length - 1 && (
+                      <span className="absolute left-5 top-11 -bottom-5 w-px bg-amber-200" aria-hidden="true" />
+                    )}
+                    <span className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                      <p.icon className="w-5 h-5" />
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#25D366] text-white text-[9px] font-bold">
-                      <MessageCircle className="w-2.5 h-2.5" /> WhatsApp
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-center py-1.5 text-amber-500">
-                <ArrowDown className="w-5 h-5" />
-              </div>
-
-              {/* Step 3: the enquiry */}
-              <div className="relative rounded-2xl bg-white border-2 border-[#25D366]/40 shadow-xl shadow-green-500/10 p-4 animate-float-slow">
-                <span className="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full bg-[#25D366] text-white text-[10px] font-bold">
-                  3 · You get the enquiry
-                </span>
-                <div className="mt-1 flex gap-2.5">
-                  <span className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-4 h-4" />
-                  </span>
-                  <div className="text-[11px] leading-snug">
-                    <div className="font-bold text-[#0a192f]">New WhatsApp message</div>
-                    <div className="mt-1 rounded-lg rounded-tl-none bg-emerald-50 px-2.5 py-1.5 text-slate-700">
-                      Hi, saw your website. Need an appointment for tooth pain tomorrow 🙏
+                    <div className="pt-0.5">
+                      <div className="font-bold text-[#0a192f]">{p.title}</div>
+                      <p className="text-sm text-slate-600 leading-snug">{p.desc}</p>
                     </div>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-center text-[11px] text-slate-500 mt-4">Example: a dental clinic in Chennai</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
