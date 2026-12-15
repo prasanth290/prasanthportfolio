@@ -129,8 +129,9 @@ export default async function HomePage() {
             </h1>
 
             <p className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              I build fast, mobile-friendly websites for businesses — and set up Google &amp; Meta ads so the
-              enquiries actually come in. Fixed prices from <strong className="text-[#0a192f]">₹14,999</strong>.
+              Get a fast, mobile-friendly website with Google &amp; Meta ads that bring real calls and
+              WhatsApp enquiries — all at one fixed price, starting from{" "}
+              <strong className="text-[#0a192f]">₹14,999</strong>.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
