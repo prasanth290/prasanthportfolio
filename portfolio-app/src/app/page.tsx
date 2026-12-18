@@ -23,6 +23,11 @@ import {
   KeyRound,
   CheckCircle2,
   MapPin,
+  ClipboardList,
+  Palette,
+  Code2,
+  Server,
+  TrendingUp,
 } from "lucide-react";
 import { getSafeProjects, getSafeSiteSettings, prisma, withDbTimeout } from "@/lib/db";
 import { getContactLinks } from "@/lib/contact-links";
@@ -75,14 +80,14 @@ const SERVICES = [
 ];
 
 const HERO_PHASES = [
-  { title: "Planning", desc: "Define goals, gather requirements", dot: "bg-sky-500", text: "text-sky-600" },
-  { title: "Design", desc: "Layout, look & mockups", dot: "bg-fuchsia-500", text: "text-fuchsia-600" },
-  { title: "Development", desc: "Code and build the website", dot: "bg-pink-500", text: "text-pink-600" },
-  { title: "Testing", desc: "Check every device, fix issues", dot: "bg-indigo-700", text: "text-indigo-700" },
-  { title: "Domain & Hosting", desc: "Fast, secure hosting setup", dot: "bg-violet-600", text: "text-violet-600" },
-  { title: "Launch", desc: "Website goes live", dot: "bg-red-500", text: "text-red-600" },
-  { title: "Maintenance", desc: "Updates, backups, fixes", dot: "bg-orange-500", text: "text-orange-600" },
-  { title: "Growth", desc: "Google & Meta ads, SEO", dot: "bg-blue-600", text: "text-blue-600" },
+  { icon: ClipboardList, title: "Planning", desc: "Goals & requirements" },
+  { icon: Palette, title: "Design", desc: "Layout & look" },
+  { icon: Code2, title: "Development", desc: "Build the website" },
+  { icon: ShieldCheck, title: "Testing", desc: "Every device checked" },
+  { icon: Server, title: "Domain & Hosting", desc: "Fast, secure setup" },
+  { icon: Rocket, title: "Launch", desc: "Website goes live" },
+  { icon: Wrench, title: "Maintenance", desc: "Updates & fixes" },
+  { icon: TrendingUp, title: "Growth", desc: "Google & Meta ads, SEO" },
 ];
 
 const WHY_ME = [
@@ -168,41 +173,31 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Illustration: website development process phases (zig-zag timeline) */}
+          {/* Illustration: website development process phases (brand-styled grid) */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-md">
-              <p className="text-center text-2xl sm:text-3xl font-extrabold text-[#0a192f] leading-tight">
-                Website Development
-                <br />
-                Process
-              </p>
-              <ol className="relative mt-6">
-                <span className="absolute left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-slate-200" aria-hidden="true" />
+            <div className="w-full max-w-md rounded-3xl bg-[#0a192f] p-6 sm:p-7 shadow-2xl shadow-slate-900/20">
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">From idea to enquiries</p>
+              <p className="mt-1 text-xl sm:text-2xl font-extrabold text-white">Website Development Process</p>
+              <ol className="mt-5 grid grid-cols-2 gap-2.5">
                 {HERO_PHASES.map((p, i) => {
-                  const left = i % 2 === 1;
+                  const last = i === HERO_PHASES.length - 1;
                   return (
-                    <li key={p.title} className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-1.5">
-                      <div className={left ? "text-right" : ""}>
-                        {left && (
-                          <>
-                            <div className={`text-sm sm:text-base font-bold ${p.text}`}>{p.title}</div>
-                            <div className="text-[11px] sm:text-xs text-slate-500 leading-snug">{p.desc}</div>
-                          </>
-                        )}
+                    <li
+                      key={p.title}
+                      className={
+                        last
+                          ? "rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-400 p-3 text-slate-950"
+                          : "rounded-2xl bg-white/5 border border-white/10 p-3 text-white"
+                      }
+                    >
+                      <div className="flex items-center justify-between">
+                        <p.icon className={`w-5 h-5 ${last ? "text-slate-950" : "text-amber-400"}`} />
+                        <span className={`text-[11px] font-extrabold ${last ? "text-slate-900/60" : "text-white/30"}`}>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                       </div>
-                      <span
-                        className={`relative z-10 w-9 h-9 rounded-full ${p.dot} text-white font-extrabold text-sm flex items-center justify-center ring-4 ring-white shadow-md`}
-                      >
-                        {i + 1}
-                      </span>
-                      <div>
-                        {!left && (
-                          <>
-                            <div className={`text-sm sm:text-base font-bold ${p.text}`}>{p.title}</div>
-                            <div className="text-[11px] sm:text-xs text-slate-500 leading-snug">{p.desc}</div>
-                          </>
-                        )}
-                      </div>
+                      <div className="mt-2 text-sm font-bold leading-tight">{p.title}</div>
+                      <div className={`text-[11px] leading-snug ${last ? "text-slate-900/80" : "text-slate-400"}`}>{p.desc}</div>
                     </li>
                   );
                 })}
