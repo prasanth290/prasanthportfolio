@@ -23,8 +23,6 @@ import {
   KeyRound,
   CheckCircle2,
   MapPin,
-  PenTool,
-  Code2,
 } from "lucide-react";
 import { getSafeProjects, getSafeSiteSettings, prisma, withDbTimeout } from "@/lib/db";
 import { getContactLinks } from "@/lib/contact-links";
@@ -77,11 +75,14 @@ const SERVICES = [
 ];
 
 const HERO_PHASES = [
-  { icon: MessageCircle, title: "Discuss", desc: "Free call to understand your business and goals." },
-  { icon: PenTool, title: "Design", desc: "You see the look and layout before we build." },
-  { icon: Code2, title: "Develop", desc: "Fast, mobile-friendly site with WhatsApp & call buttons." },
-  { icon: Rocket, title: "Launch", desc: "Live on your own domain after your approval." },
-  { icon: Megaphone, title: "Grow", desc: "Google & Meta ads to bring in enquiries." },
+  { title: "Planning", desc: "Define goals, gather requirements", dot: "bg-sky-500", text: "text-sky-600" },
+  { title: "Design", desc: "Layout, look & mockups", dot: "bg-fuchsia-500", text: "text-fuchsia-600" },
+  { title: "Development", desc: "Code and build the website", dot: "bg-pink-500", text: "text-pink-600" },
+  { title: "Testing", desc: "Check every device, fix issues", dot: "bg-indigo-700", text: "text-indigo-700" },
+  { title: "Domain & Hosting", desc: "Fast, secure hosting setup", dot: "bg-violet-600", text: "text-violet-600" },
+  { title: "Launch", desc: "Website goes live", dot: "bg-red-500", text: "text-red-600" },
+  { title: "Maintenance", desc: "Updates, backups, fixes", dot: "bg-orange-500", text: "text-orange-600" },
+  { title: "Growth", desc: "Google & Meta ads, SEO", dot: "bg-blue-600", text: "text-blue-600" },
 ];
 
 const WHY_ME = [
@@ -167,25 +168,44 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Illustration: the phases of building a website */}
+          {/* Illustration: website development process phases (zig-zag timeline) */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-900/5 p-6 sm:p-7">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-700">How I build your website</p>
-              <ol className="mt-5 space-y-5">
-                {HERO_PHASES.map((p, i) => (
-                  <li key={p.title} className="relative flex gap-4">
-                    {i < HERO_PHASES.length - 1 && (
-                      <span className="absolute left-5 top-11 -bottom-5 w-px bg-amber-200" aria-hidden="true" />
-                    )}
-                    <span className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                      <p.icon className="w-5 h-5" />
-                    </span>
-                    <div className="pt-0.5">
-                      <div className="font-bold text-[#0a192f]">{p.title}</div>
-                      <p className="text-sm text-slate-600 leading-snug">{p.desc}</p>
-                    </div>
-                  </li>
-                ))}
+            <div className="w-full max-w-md">
+              <p className="text-center text-2xl sm:text-3xl font-extrabold text-[#0a192f] leading-tight">
+                Website Development
+                <br />
+                Process
+              </p>
+              <ol className="relative mt-6">
+                <span className="absolute left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-slate-200" aria-hidden="true" />
+                {HERO_PHASES.map((p, i) => {
+                  const left = i % 2 === 1;
+                  return (
+                    <li key={p.title} className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-1.5">
+                      <div className={left ? "text-right" : ""}>
+                        {left && (
+                          <>
+                            <div className={`text-sm sm:text-base font-bold ${p.text}`}>{p.title}</div>
+                            <div className="text-[11px] sm:text-xs text-slate-500 leading-snug">{p.desc}</div>
+                          </>
+                        )}
+                      </div>
+                      <span
+                        className={`relative z-10 w-9 h-9 rounded-full ${p.dot} text-white font-extrabold text-sm flex items-center justify-center ring-4 ring-white shadow-md`}
+                      >
+                        {i + 1}
+                      </span>
+                      <div>
+                        {!left && (
+                          <>
+                            <div className={`text-sm sm:text-base font-bold ${p.text}`}>{p.title}</div>
+                            <div className="text-[11px] sm:text-xs text-slate-500 leading-snug">{p.desc}</div>
+                          </>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           </div>
