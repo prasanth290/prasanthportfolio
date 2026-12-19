@@ -1,18 +1,32 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { setAdminSession, verifyPassword, hashPassword, isLegacyHash } from "@/lib/auth";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, isBlockedByFailures, recordFailure, clearFailures } from "@/lib/rate-limit";
 
 // The old built-in default password. It was shown publicly, so it is never accepted,
 // even if it is still stored in the database. Set a real one with `npm run seed`
 // (ADMIN_EMAIL / ADMIN_PASSWORD env vars).
 const BLOCKED_PASSWORDS = new Set(["admin123"]);
 
+// Failed logins allowed per IP and per email before a 15-minute lockout. Counted in the database,
+// so the limit holds across all Vercel servers.
+const MAX_FAILURES = 5;
+const LOCKOUT_MS = 15 * 60 * 1000;
+
+// Checked when the email doesn't exist, so the reply takes as long as a wrong password would
+// and doesn't reveal which emails are registered.
+const DUMMY_HASH = "scrypt$" + "0".repeat(32) + "$" + "0".repeat(128);
+
+function tooManyAttempts() {
+  return NextResponse.json({ error: "Too many failed attempts. Please try again in 15 minutes." }, { status: 429 });
+}
+
 export async function POST(req: Request) {
   try {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous-ip";
-    if (!checkRateLimit(`login:${ip}`, 5, 15 * 60 * 1000).success) {
-      return NextResponse.json({ error: "Too many attempts. Try again later." }, { status: 429 });
+    // Quick per-server burst guard; it also limits database lookups from one source.
+    if (!checkRateLimit(`login:${ip}`, 20, LOCKOUT_MS).success) {
+      return tooManyAttempts();
     }
 
     const { email, password } = await req.json();
@@ -29,11 +43,20 @@ export async function POST(req: Request) {
     }
 
     const cleanEmail = String(email).toLowerCase().trim();
-    const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
+    const limitKeys = [`login-ip:${ip}`, `login-email:${cleanEmail}`];
+    if (await isBlockedByFailures(limitKeys, MAX_FAILURES)) {
+      return tooManyAttempts();
+    }
 
-    if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
+    const passwordOk = await verifyPassword(String(password), user?.passwordHash ?? DUMMY_HASH);
+
+    if (!user || !passwordOk) {
+      await recordFailure(limitKeys, LOCKOUT_MS);
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
+
+    await clearFailures(limitKeys);
 
     // Upgrade old SHA-256 hashes to scrypt on successful login.
     if (isLegacyHash(user.passwordHash)) {

@@ -80,11 +80,11 @@ export default async function Image() {
               color: "#ffffff",
             }}
           >
-            Real Business Software Built & Tested Live.
+            Websites & Software That Grow Your Business
           </div>
 
           <div style={{ display: "flex", fontSize: "22px", color: "#94a3b8", lineHeight: "1.4" }}>
-            Business Websites from ₹14,999 • Custom Software • Google & Meta Ads • India
+            Business Websites from ₹14,999 • Custom Software • Across India
           </div>
         </div>
 
@@ -101,7 +101,7 @@ export default async function Image() {
             color: "#64748b",
           }}
         >
-          <div style={{ display: "flex" }}>Interactive Demos Available</div>
+          <div style={{ display: "flex" }}>Fixed price • Pay 50% after approval</div>
           <div style={{ display: "flex", color: "#34d399", fontWeight: "600" }}>growthsite.in</div>
         </div>
       </div>

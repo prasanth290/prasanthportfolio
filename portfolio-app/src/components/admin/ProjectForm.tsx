@@ -119,6 +119,9 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
 
     try {
       const file = files[0];
+      if (file.size > 4 * 1024 * 1024) {
+        throw new Error("Image is too large. Please upload an image under 4 MB.");
+      }
       const formData = new FormData();
       formData.append("file", file);
 
@@ -553,7 +556,7 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
                 <span>{uploading ? "Uploading..." : "Upload New File"}</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                   onChange={(e) => handleFileUpload(e, true)}
                   className="hidden"
                   disabled={uploading}

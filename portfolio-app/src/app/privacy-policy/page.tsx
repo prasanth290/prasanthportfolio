@@ -1,6 +1,6 @@
 import { DEFAULT_PHONE } from "@/lib/site-defaults";
 import Link from "next/link";
-import { ShieldCheck, ArrowLeft, Lock, EyeOff, FileText, Mail } from "lucide-react";
+import { ShieldCheck, ArrowLeft, Lock, EyeOff, FileText } from "lucide-react";
 import { getSafePageBySlug, getSafeSiteSettings, DEFAULT_PRIVACY_POLICY_PAGE } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -44,7 +44,7 @@ export default async function PrivacyPolicyPage() {
           {page.title}
         </h1>
         <p className="text-slate-500 text-xs sm:text-sm font-mono">
-          Last updated: October 8, 2026 | Effective Date: Immediately
+          Last updated: {formatLegalDate("updatedAt" in page ? page.updatedAt : null)} | Effective Date: Immediately
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export default async function PrivacyPolicyPage() {
           <FileText className="w-5 h-5 text-amber-600" />
           <h4 className="text-sm font-bold text-[#0a192f]">DPDP Act 2023 Compliant</h4>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Respecting user privacy rights under India's Digital Personal Data Protection Act, 2023.
+            Respecting user privacy rights under India&apos;s Digital Personal Data Protection Act, 2023.
           </p>
         </div>
       </div>
@@ -96,3 +96,8 @@ export default async function PrivacyPolicyPage() {
   );
 }
 
+// Shows the date the page was last saved in Admin → Pages; the built-in default text was last revised on 8 Oct 2026.
+function formatLegalDate(updatedAt: Date | string | null | undefined): string {
+  const date = updatedAt ? new Date(updatedAt) : new Date("2026-10-08");
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+}

@@ -16,7 +16,7 @@ export default async function AdminSettingsPage() {
   let settingsMap: Record<string, string> = { ...DEFAULT_SITE_SETTINGS };
 
   try {
-    const settingsList = await prisma.siteSetting.findMany();
+    const settingsList = await prisma.siteSetting.findMany({ where: { NOT: { key: { startsWith: "_rl_" } } } });
     if (settingsList && settingsList.length > 0) {
       settingsMap = settingsList.reduce((acc, curr) => {
         acc[curr.key] = curr.value;

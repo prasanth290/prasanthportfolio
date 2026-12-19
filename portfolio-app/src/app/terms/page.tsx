@@ -44,7 +44,7 @@ export default async function TermsPage() {
           {page.title}
         </h1>
         <p className="text-slate-500 text-xs sm:text-sm font-mono">
-          Last updated: October 8, 2026 | Effective Date: Immediately
+          Last updated: {formatLegalDate("updatedAt" in page ? page.updatedAt : null)} | Effective Date: Immediately
         </p>
       </div>
 
@@ -94,4 +94,10 @@ export default async function TermsPage() {
       </div>
     </div>
   );
+}
+
+// Shows the date the page was last saved in Admin → Pages; the built-in default text was last revised on 8 Oct 2026.
+function formatLegalDate(updatedAt: Date | string | null | undefined): string {
+  const date = updatedAt ? new Date(updatedAt) : new Date("2026-10-08");
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 }

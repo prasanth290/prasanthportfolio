@@ -339,7 +339,8 @@ export async function getAllAdminPages() {
 export const getSafeSiteSettings = cache(async (): Promise<Record<string, string>> => {
   try {
     return await withDbTimeout(
-      prisma.siteSetting.findMany().then((list) => {
+      // "_rl_" rows are failed-login counters (see lib/rate-limit.ts), not settings.
+      prisma.siteSetting.findMany({ where: { NOT: { key: { startsWith: "_rl_" } } } }).then((list) => {
         if (!list || list.length === 0) return DEFAULT_SITE_SETTINGS;
         const map = { ...DEFAULT_SITE_SETTINGS };
         list.forEach((item) => {

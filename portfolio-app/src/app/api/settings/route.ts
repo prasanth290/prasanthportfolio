@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
+import { RATE_LIMIT_KEY_PREFIX } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export async function GET() {
     const isAdmin = Boolean(await getAdminSession());
     const settings = await prisma.siteSetting.findMany();
     const settingsMap = settings.reduce((acc, curr) => {
+      if (curr.key.startsWith(RATE_LIMIT_KEY_PREFIX)) return acc; // internal login-limit rows
       if (isAdmin || PUBLIC_SETTING_KEYS.has(curr.key)) acc[curr.key] = curr.value;
       return acc;
     }, {} as Record<string, string>);
@@ -40,7 +42,7 @@ export async function PUT(req: Request) {
     }
 
     for (const [key, value] of Object.entries(settings)) {
-      if (!/^[a-z0-9_]{1,64}$/.test(key)) continue; // ignore unexpected keys
+      if (!/^[a-z0-9_]{1,64}$/.test(key) || key.startsWith(RATE_LIMIT_KEY_PREFIX)) continue; // ignore unexpected keys
       await prisma.siteSetting.upsert({
         where: { key },
         update: { value: String(value) },
