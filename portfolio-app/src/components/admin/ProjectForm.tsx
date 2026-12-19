@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import { Upload, X, Save, Loader2, AlertCircle, Wand2, Link2, CheckCircle2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
@@ -531,7 +532,8 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <div className="relative w-44 h-28 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-2xs">
             {coverImage ? (
-              <Image src={coverImage} alt="Cover preview" fill className="object-cover" />
+              <Image src={coverImage}
+                    unoptimized={needsUnoptimized(coverImage)} alt="Cover preview" fill className="object-cover" />
             ) : (
               <div className="flex items-center justify-center h-full text-xs text-slate-400">No Image</div>
             )}

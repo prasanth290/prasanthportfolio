@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import {
   ArrowRight,
   MessageCircle,
@@ -273,6 +274,7 @@ export default async function HomePage() {
                 <div className="relative aspect-[16/9] bg-slate-100">
                   <Image
                     src={p.coverImage}
+                    unoptimized={needsUnoptimized(p.coverImage)}
                     alt={p.title}
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"

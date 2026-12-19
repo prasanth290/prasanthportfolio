@@ -9,12 +9,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     if (!page && (id === "privacy-policy-default" || id === "privacy-policy")) {
       page = DEFAULT_PRIVACY_POLICY_PAGE;
     }
-    if (!page) {
+    if (!page || (!page.isPublished && !(await getAdminSession()))) {
       return NextResponse.json({ error: "Page not found" }, { status: 404 });
     }
     return NextResponse.json(page);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to fetch page" }, { status: 500 });
+  } catch (error) {
+    console.error("/api/pages/[id] fetch error:", error);
+    return NextResponse.json({ error: "Failed to fetch page" }, { status: 500 });
   }
 }
 
@@ -73,8 +74,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     });
 
     return NextResponse.json(updated);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to update page" }, { status: 500 });
+  } catch (error) {
+    console.error("/api/pages/[id] update error:", error);
+    return NextResponse.json({ error: "Failed to update page" }, { status: 500 });
   }
 }
 
@@ -98,7 +100,8 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
 
     await prisma.page.delete({ where: { id } });
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to delete page" }, { status: 500 });
+  } catch (error) {
+    console.error("/api/pages/[id] delete error:", error);
+    return NextResponse.json({ error: "Failed to delete page" }, { status: 500 });
   }
 }

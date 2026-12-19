@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import type { Metadata } from "next";
 import {
   CheckCircle2,
@@ -159,7 +160,8 @@ export default async function CampaignLandingPage({ params, searchParams }: Prop
             {recentWork.map((p) => (
               <Link key={p.id} href={`/projects/${p.slug}`} className="group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-shadow">
                 <div className="relative aspect-[16/10] bg-slate-100">
-                  <Image src={p.coverImage} alt={p.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <Image src={p.coverImage}
+                    unoptimized={needsUnoptimized(p.coverImage)} alt={p.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="p-5">
                   <h3 className="font-bold text-[#0a192f]">{p.title}</h3>

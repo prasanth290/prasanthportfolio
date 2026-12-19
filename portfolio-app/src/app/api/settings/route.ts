@@ -5,11 +5,16 @@ import { getAdminSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
+// Settings anyone may read (used by the contact widget). Everything else, e.g. notification_email
+// and private notes, is returned only to a logged-in admin.
+const PUBLIC_SETTING_KEYS = new Set(["whatsapp_number", "contact_phone", "whatsapp_message"]);
+
 export async function GET() {
   try {
+    const isAdmin = Boolean(await getAdminSession());
     const settings = await prisma.siteSetting.findMany();
     const settingsMap = settings.reduce((acc, curr) => {
-      acc[curr.key] = curr.value;
+      if (isAdmin || PUBLIC_SETTING_KEYS.has(curr.key)) acc[curr.key] = curr.value;
       return acc;
     }, {} as Record<string, string>);
 
@@ -35,6 +40,7 @@ export async function PUT(req: Request) {
     }
 
     for (const [key, value] of Object.entries(settings)) {
+      if (!/^[a-z0-9_]{1,64}$/.test(key)) continue; // ignore unexpected keys
       await prisma.siteSetting.upsert({
         where: { key },
         update: { value: String(value) },

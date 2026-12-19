@@ -9,7 +9,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       where: { OR: [{ id }, { slug: id }] },
     });
 
-    if (!project) {
+    // Drafts (and their demo credentials) are visible to the admin only.
+    if (!project || (project.status !== "PUBLISHED" && !(await getAdminSession()))) {
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
     }
 
@@ -126,7 +127,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
         { status: 500 }
       );
     }
-    return NextResponse.json({ error: error?.message || "Failed to delete project" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to delete project" }, { status: 500 });
   }
 }
 

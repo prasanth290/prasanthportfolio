@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import { getAdminSession } from "@/lib/auth";
 import { prisma, getAllAdminProjects } from "@/lib/db";
 import {
@@ -281,7 +282,8 @@ export default async function AdminDashboardPage() {
               >
                 <div className="flex items-center gap-3">
                   <div className="relative w-10 h-7 rounded-md overflow-hidden bg-slate-200 shrink-0">
-                    <Image src={p.coverImage} alt={p.title} fill className="object-cover" />
+                    <Image src={p.coverImage}
+                    unoptimized={needsUnoptimized(p.coverImage)} alt={p.title} fill className="object-cover" />
                   </div>
                   <div>
                     <div className="font-bold text-[#0a192f] line-clamp-1">{p.title}</div>

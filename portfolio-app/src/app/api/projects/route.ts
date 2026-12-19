@@ -14,13 +14,12 @@ export async function GET(req: Request) {
     if (category && category !== "All") {
       where.category = category;
     }
-    if (status) {
+    // Visitors only ever see published projects; the status filter is honoured for admins only.
+    const session = await getAdminSession();
+    if (!session) {
+      where.status = "PUBLISHED";
+    } else if (status) {
       where.status = status;
-    } else {
-      const session = await getAdminSession();
-      if (!session) {
-        where.status = "PUBLISHED";
-      }
     }
     if (featured === "true") {
       where.isFeatured = true;
@@ -119,7 +118,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, project });
   } catch (error: any) {
     console.error("POST /api/projects error:", error);
-    return NextResponse.json({ error: error?.message || "Failed to create project" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to create project" }, { status: 500 });
   }
 }
 

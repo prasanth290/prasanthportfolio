@@ -12,10 +12,15 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     const { id } = await params;
     const body = await req.json();
 
+    const { question, answer, category, isPublished, displayOrder } = body;
     const faq = await prisma.fAQ.update({
       where: { id },
       data: {
-        ...body,
+        ...(typeof question === "string" ? { question } : {}),
+        ...(typeof answer === "string" ? { answer } : {}),
+        ...(typeof category === "string" ? { category: category || "General" } : {}),
+        ...(typeof isPublished === "boolean" ? { isPublished } : {}),
+        ...(typeof displayOrder === "number" ? { displayOrder } : {}),
       },
     });
 

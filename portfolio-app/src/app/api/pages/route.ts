@@ -5,9 +5,12 @@ import { prisma, getAllAdminPages } from "@/lib/db";
 export async function GET() {
   try {
     const pages = await getAllAdminPages();
-    return NextResponse.json(pages);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to fetch pages" }, { status: 500 });
+    // Unpublished pages are listed for the admin only.
+    const isAdmin = Boolean(await getAdminSession());
+    return NextResponse.json(isAdmin ? pages : pages.filter((p) => p.isPublished));
+  } catch (error) {
+    console.error("GET /api/pages error:", error);
+    return NextResponse.json({ error: "Failed to fetch pages" }, { status: 500 });
   }
 }
 
@@ -46,8 +49,9 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(page, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to create page" }, { status: 500 });
+  } catch (error) {
+    console.error("POST /api/pages error:", error);
+    return NextResponse.json({ error: "Failed to create page" }, { status: 500 });
   }
 }
 

@@ -233,6 +233,6 @@ Test the active deployed application directly via the **View Live Demo** link be
     });
   } catch (error: any) {
     console.error("Auto-fill error:", error);
-    return NextResponse.json({ error: error?.message || "Failed to auto-fill details from URL." }, { status: 500 });
+    return NextResponse.json({ error: "Failed to auto-fill details from URL." }, { status: 500 });
   }
 }

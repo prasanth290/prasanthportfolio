@@ -12,10 +12,20 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     const { id } = await params;
     const body = await req.json();
 
+    const { clientName, clientRole, company, avatarUrl, quote, rating, projectSlug, isPublished, displayOrder } = body;
+    const str = (v: unknown) => typeof v === "string";
     const testimonial = await prisma.testimonial.update({
       where: { id },
       data: {
-        ...body,
+        ...(str(clientName) ? { clientName } : {}),
+        ...(str(clientRole) ? { clientRole } : {}),
+        ...(str(company) ? { company } : {}),
+        ...(avatarUrl === null || str(avatarUrl) ? { avatarUrl: avatarUrl || null } : {}),
+        ...(str(quote) ? { quote } : {}),
+        ...(typeof rating === "number" ? { rating: Math.min(5, Math.max(1, Math.round(rating))) } : {}),
+        ...(projectSlug === null || str(projectSlug) ? { projectSlug: projectSlug || null } : {}),
+        ...(typeof isPublished === "boolean" ? { isPublished } : {}),
+        ...(typeof displayOrder === "number" ? { displayOrder } : {}),
       },
     });
 

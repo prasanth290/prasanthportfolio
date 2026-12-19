@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import {
   Plus,
   Search,
@@ -146,7 +147,8 @@ export function ProjectsManager({ initialProjects }: { initialProjects: any[] })
                     <td className="p-4">
                       <div className="flex items-center gap-3">
                         <div className="relative w-14 h-9 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                          <Image src={p.coverImage} alt={p.title} fill className="object-cover" />
+                          <Image src={p.coverImage}
+                    unoptimized={needsUnoptimized(p.coverImage)} alt={p.title} fill className="object-cover" />
                         </div>
                         <div>
                           <div className="font-bold text-[#0a192f] max-w-xs truncate text-sm">
