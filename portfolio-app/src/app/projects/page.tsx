@@ -3,7 +3,7 @@ import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { Layers } from "lucide-react";
 
 export const metadata = {
-  title: "My Work — Websites & Projects | Prasanth",
+  title: "My Work — Websites & Projects | GrowthSite",
   description:
     "Websites, online stores and business software I've built for clients.",
 };

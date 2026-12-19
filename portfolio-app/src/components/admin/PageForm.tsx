@@ -39,7 +39,7 @@ export function PageForm({ initialData }: { initialData?: any }) {
       title,
       slug,
       content,
-      metaTitle: metaTitle || `${title} | Prasanth Dev`,
+      metaTitle: metaTitle || `${title} | GrowthSite`,
       metaDescription,
       isPublished,
     };
@@ -136,7 +136,7 @@ export function PageForm({ initialData }: { initialData?: any }) {
               type="text"
               value={metaTitle}
               onChange={(e) => setMetaTitle(e.target.value)}
-              placeholder="Terms of Service | Prasanth Dev"
+              placeholder="Terms of Service | GrowthSite"
               className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#c5a059] focus:ring-2 focus:ring-[#c5a059]/20 transition-all"
             />
           </div>

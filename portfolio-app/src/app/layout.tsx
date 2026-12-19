@@ -19,9 +19,9 @@ export const viewport = {
   initialScale: 1,
 };
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://prasanthportfolio-five.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://growthsite.in";
 
-const DEFAULT_TITLE = "Website Design & Google Ads for Businesses in Chennai | Prasanth";
+const DEFAULT_TITLE = "Website Design & Google Ads for Businesses in Chennai | GrowthSite";
 const DEFAULT_DESCRIPTION =
   "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.";
 
@@ -50,9 +50,9 @@ const baseMetadata: Metadata = {
   authors: [{ name: "Prasanth" }],
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "Websites That Bring Customers to Your Business | Prasanth",
+    title: "Websites That Bring Customers to Your Business | GrowthSite",
     description: "Business websites from ₹14,999 + Google & Meta ads setup. Fixed price, pay 50% after approval.",
-    siteName: "Prasanth",
+    siteName: "GrowthSite",
     locale: "en_IN",
     type: "website",
   },
@@ -76,7 +76,7 @@ export default async function RootLayout({
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#business`,
-        name: "Prasanth — Websites & Digital Marketing",
+        name: "GrowthSite — Websites & Digital Marketing",
         url: SITE_URL,
         description:
           "Website design, Google & Meta ads, online stores and custom business software for businesses in Chennai and across India.",

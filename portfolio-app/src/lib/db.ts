@@ -115,7 +115,7 @@ export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
   linkedin_url: "",
   notification_email: "prasanthofficial08@gmail.com",
   resume_url: "",
-  meta_title: "Website Design & Google Ads for Businesses in Chennai | Prasanth",
+  meta_title: "Website Design & Google Ads for Businesses in Chennai | GrowthSite",
   meta_description:
     "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval.",
 };
@@ -124,7 +124,7 @@ export const DEFAULT_PRIVACY_POLICY_PAGE = {
   id: "privacy-policy-default",
   title: "Privacy Policy",
   slug: "privacy-policy",
-  metaTitle: "Privacy Policy | Prasanth Dev",
+  metaTitle: "Privacy Policy | GrowthSite",
   metaDescription: "Privacy Policy for Prasanth – Web Developer. Learn how your data and inquiries are safeguarded.",
   isPublished: true,
   isSystem: true,
@@ -134,7 +134,7 @@ export const DEFAULT_PRIVACY_POLICY_PAGE = {
   content: `### Privacy Policy
 **Last updated: October 8, 2026**
 
-This Privacy Policy explains how Prasanth – Web Developer ("I", "me", "my") collects, uses, and protects your information when you visit [https://prasanthportfolio-five.vercel.app](https://prasanthportfolio-five.vercel.app/) (the "Website") or contact me about web development services. By using this Website, you agree to this policy.
+This Privacy Policy explains how Prasanth – Web Developer ("I", "me", "my") collects, uses, and protects your information when you visit [https://growthsite.in](https://growthsite.in/) (the "Website") or contact me about web development services. By using this Website, you agree to this policy.
 
 #### 1. Information I Collect
 - **Information you give me:** When you fill in a contact or enquiry form, email me, call me, or message me, I may collect your name, email address, phone number, company name, and the details of your project or message.
@@ -195,7 +195,7 @@ export const DEFAULT_TERMS_PAGE = {
   id: "terms-conditions-default",
   title: "Terms and Conditions",
   slug: "terms",
-  metaTitle: "Terms and Conditions | Prasanth Dev",
+  metaTitle: "Terms and Conditions | GrowthSite",
   metaDescription: "Terms and Conditions for web development services provided by Prasanth – Web Developer.",
   isPublished: true,
   isSystem: true,
@@ -205,7 +205,7 @@ export const DEFAULT_TERMS_PAGE = {
   content: `### Terms and Conditions
 **Last updated: October 8, 2026**
 
-These Terms and Conditions ("Terms") govern your use of [https://prasanthportfolio-five.vercel.app](https://prasanthportfolio-five.vercel.app/) (the "Website") and any web development, design, or related services provided by Prasanth – Web Developer ("I", "me", "my"). By using the Website or hiring me, you agree to these Terms. If you do not agree, please do not use the Website.
+These Terms and Conditions ("Terms") govern your use of [https://growthsite.in](https://growthsite.in/) (the "Website") and any web development, design, or related services provided by Prasanth – Web Developer ("I", "me", "my"). By using the Website or hiring me, you agree to these Terms. If you do not agree, please do not use the Website.
 
 #### 1. Services
 I provide freelance web development services, which may include custom web applications, business websites, management systems (such as rental or inventory management), landing pages, and related maintenance and support. The exact scope, features, timeline, and price for each project will be agreed in writing (a proposal, quotation, or email) before work begins.

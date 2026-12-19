@@ -28,7 +28,7 @@ export function Footer({ phone, callHref, whatsappHref, email, emailHref, linked
                 <Code2 className="w-5 h-5 stroke-[2.5]" />
               </div>
               <span className="font-bold text-lg text-[#0a192f]">
-                Prasanth<span className="text-amber-600">.dev</span>
+                Growth<span className="text-amber-600">Site</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed">
@@ -96,7 +96,7 @@ export function Footer({ phone, callHref, whatsappHref, email, emailHref, linked
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} Prasanth. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} GrowthSite. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-[#0a192f]">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#0a192f]">Terms &amp; Conditions</Link>

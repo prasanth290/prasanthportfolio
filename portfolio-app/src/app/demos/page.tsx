@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { DemoViewportSimulator } from "@/components/demos/DemoViewportSimulator";
 
 export const metadata = {
-  title: "Live Interactive System Demos | Prasanth Dev",
+  title: "Live Interactive System Demos | GrowthSite",
   description:
     "Test live working demonstrations of custom web applications with interactive Desktop, Tablet, and Mobile device viewport previews.",
 };

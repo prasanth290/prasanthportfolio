@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!page || !page.isPublished) return { title: "Page Not Found" };
 
   return {
-    title: page.metaTitle || `${page.title} | Prasanth Dev`,
+    title: page.metaTitle || `${page.title} | GrowthSite`,
     description: page.metaDescription || `Read ${page.title} on Prasanth's website.`,
   };
 }

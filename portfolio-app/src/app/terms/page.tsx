@@ -9,7 +9,7 @@ export const revalidate = 0;
 export async function generateMetadata() {
   const page = await getSafePageBySlug("terms");
   return {
-    title: page?.metaTitle || "Terms and Conditions | Prasanth Dev",
+    title: page?.metaTitle || "Terms and Conditions | GrowthSite",
     description: page?.metaDescription || "Terms and Conditions for web development services provided by Prasanth – Web Developer.",
   };
 }
@@ -88,7 +88,7 @@ export default async function TermsPage() {
             <div>Official Email: {developerEmail}</div>
             <div>Direct Phone: {developerPhone}</div>
             <div>Jurisdiction: Chennai, Tamil Nadu, India</div>
-            <div>Website: https://prasanthportfolio-five.vercel.app</div>
+            <div>Website: https://growthsite.in</div>
           </div>
         </div>
       </div>

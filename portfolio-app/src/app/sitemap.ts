@@ -5,7 +5,7 @@ import { getSafeProjects } from "@/lib/db";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://prasanthportfolio-five.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://growthsite.in";
 
   // Static site routes
   const routes = ["", "/services", "/projects", "/about", "/contact", "/privacy-policy", "/terms"].map((route) => ({

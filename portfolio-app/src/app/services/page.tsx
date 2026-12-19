@@ -19,7 +19,7 @@ import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 import { CARE_PLAN } from "@/lib/site-defaults";
 
 export const metadata: Metadata = {
-  title: "Website Design, Google Ads & Custom Software Services | Prasanth",
+  title: "Website Design, Google Ads & Custom Software Services | GrowthSite",
   description:
     "Business websites from ₹14,999, website + Google/Meta ads packages, online stores, booking systems and custom software for Indian businesses. Fixed prices.",
   alternates: { canonical: "/services" },

@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Public Website</span>
         </Link>
-        <span className="font-mono text-[11px] text-[#c5a059] font-medium">Prasanth.dev Admin</span>
+        <span className="font-mono text-[11px] text-[#c5a059] font-medium">GrowthSite Admin</span>
       </div>
 
       <div className="w-full max-w-md space-y-6 relative z-10">

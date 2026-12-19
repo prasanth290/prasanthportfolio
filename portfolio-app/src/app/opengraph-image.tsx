@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
-export const alt = "Prasanth | Websites & Google Ads for Businesses";
+export const alt = "GrowthSite | Websites & Google Ads for Businesses";
 export const size = {
   width: 1200,
   height: 630,
@@ -46,8 +46,8 @@ export default async function Image() {
             &lt;/&gt;
           </div>
           <div style={{ display: "flex", alignItems: "center", fontSize: "28px", fontWeight: "bold", letterSpacing: "-0.5px" }}>
-            <span>Prasanth</span>
-            <span style={{ color: "#34d399" }}>.dev</span>
+            <span>Growth</span>
+            <span style={{ color: "#34d399" }}>Site</span>
           </div>
         </div>
 
@@ -102,7 +102,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex" }}>Interactive Demos Available</div>
-          <div style={{ display: "flex", color: "#34d399", fontWeight: "600" }}>prasanthportfolio-five.vercel.app</div>
+          <div style={{ display: "flex", color: "#34d399", fontWeight: "600" }}>growthsite.in</div>
         </div>
       </div>
     ),

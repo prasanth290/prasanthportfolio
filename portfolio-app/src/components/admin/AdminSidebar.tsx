@@ -57,7 +57,7 @@ export function AdminSidebar({ session }: { session: any }) {
           </div>
           <div>
             <span className="font-extrabold text-[#0a192f] text-sm">Studio Admin</span>
-            <div className="text-[10px] text-[#c5a059] font-medium">Prasanth.dev</div>
+            <div className="text-[10px] text-[#c5a059] font-medium">GrowthSite</div>
           </div>
         </Link>
 

@@ -37,7 +37,7 @@ export async function POST(req: Request) {
         title,
         slug: cleanSlug,
         content,
-        metaTitle: metaTitle || `${title} | Prasanth Dev`,
+        metaTitle: metaTitle || `${title} | GrowthSite`,
         metaDescription: metaDescription || shortSnippet(content),
         isPublished: isPublished ?? true,
         isSystem: isSystem ?? false,

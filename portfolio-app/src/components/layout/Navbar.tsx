@@ -24,7 +24,7 @@ export function Navbar() {
               <Code2 className="w-5 h-5 stroke-[2.5]" />
             </div>
             <span className="font-bold text-lg text-[#0a192f] tracking-tight">
-              Prasanth<span className="text-amber-600">.dev</span>
+              Growth<span className="text-amber-600">Site</span>
             </span>
           </div>
           <a
@@ -57,7 +57,7 @@ export function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="font-bold text-lg text-[#0a192f] tracking-tight leading-none group-hover:text-amber-600 transition-colors">
-                Prasanth<span className="text-amber-600">.dev</span>
+                Growth<span className="text-amber-600">Site</span>
               </span>
               <span className="text-xs text-slate-500 font-medium tracking-wide">
                 Websites & Ads

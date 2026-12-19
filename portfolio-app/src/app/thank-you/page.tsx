@@ -7,7 +7,7 @@ import { PROCESS_STEPS } from "@/components/marketing/ProcessSteps";
 import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 
 export const metadata: Metadata = {
-  title: "Thank You — Enquiry Received | Prasanth",
+  title: "Thank You — Enquiry Received | GrowthSite",
   description: "Your enquiry has been received. I'll reply on WhatsApp shortly.",
   robots: { index: false, follow: false },
 };

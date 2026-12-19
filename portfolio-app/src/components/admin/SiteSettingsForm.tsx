@@ -25,7 +25,7 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
     stat_projects_delivered: initialSettings.stat_projects_delivered || "12+",
     stat_live_demos: initialSettings.stat_live_demos || "4+",
     stat_code_ownership: initialSettings.stat_code_ownership || "100%",
-    meta_title: initialSettings.meta_title || "Website Design & Google Ads for Businesses in Chennai | Prasanth",
+    meta_title: initialSettings.meta_title || "Website Design & Google Ads for Businesses in Chennai | GrowthSite",
     meta_description:
       initialSettings.meta_description ||
       "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.",

@@ -9,7 +9,7 @@ import { PROCESS_STEPS } from "@/components/marketing/ProcessSteps";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Get a Free Website Quote | Prasanth — Chennai",
+  title: "Get a Free Website Quote | GrowthSite Chennai",
   description:
     "Tell me about your business and get a fixed-price quote for your website, online store or ads on WhatsApp. Free consultation, no obligation.",
   alternates: { canonical: "/contact" },

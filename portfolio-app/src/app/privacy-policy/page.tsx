@@ -9,7 +9,7 @@ export const revalidate = 0;
 export async function generateMetadata() {
   const page = await getSafePageBySlug("privacy-policy");
   return {
-    title: page?.metaTitle || "Privacy Policy | Prasanth Dev",
+    title: page?.metaTitle || "Privacy Policy | GrowthSite",
     description: page?.metaDescription || "Privacy Policy for Prasanth – Web Developer.",
   };
 }
@@ -88,7 +88,7 @@ export default async function PrivacyPolicyPage() {
             <div>Official Email: {developerEmail}</div>
             <div>Direct Phone: {developerPhone}</div>
             <div>Location: Chennai, Tamil Nadu, India</div>
-            <div>Website: https://prasanthportfolio-five.vercel.app</div>
+            <div>Website: https://growthsite.in</div>
           </div>
         </div>
       </div>
