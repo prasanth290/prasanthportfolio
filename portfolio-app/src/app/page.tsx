@@ -135,7 +135,7 @@ export default async function HomePage() {
           <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/80 border border-amber-200 text-amber-800 text-xs font-semibold">
               <MapPin className="w-3.5 h-3.5" />
-              Websites & Ads for Businesses in Chennai and across India
+              Websites, Software & Ads for Businesses Across India
             </span>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0a192f] tracking-tight leading-[1.1]">

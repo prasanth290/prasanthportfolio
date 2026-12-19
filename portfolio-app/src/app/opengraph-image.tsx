@@ -84,7 +84,7 @@ export default async function Image() {
           </div>
 
           <div style={{ display: "flex", fontSize: "22px", color: "#94a3b8", lineHeight: "1.4" }}>
-            Business Websites from ₹14,999 • Google & Meta Ads • Chennai, India
+            Business Websites from ₹14,999 • Custom Software • Google & Meta Ads • India
           </div>
         </div>
 

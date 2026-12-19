@@ -113,7 +113,7 @@ const FAQS = [
     a: "You share your logo, photos and basic details about your services. I'll write and organise the website text from that — no need to prepare everything perfectly.",
   },
   {
-    q: "Can you work with businesses outside Chennai?",
+    q: "Can you work with businesses anywhere in India?",
     a: "Yes. Everything is done over WhatsApp, phone and video call, so I work with businesses anywhere in India.",
   },
   {

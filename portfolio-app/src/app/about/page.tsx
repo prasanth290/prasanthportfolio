@@ -7,9 +7,9 @@ import { ProcessSteps } from "@/components/marketing/ProcessSteps";
 import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 
 export const metadata: Metadata = {
-  title: "About Prasanth | Web Developer & Performance Marketer, Chennai",
+  title: "About Prasanth | Web Developer & Performance Marketer | GrowthSite",
   description:
-    "I'm Prasanth — I build websites for businesses and run the Google & Meta ads that bring them customers. Based in Chennai, working with businesses across India.",
+    "I'm Prasanth — I build websites for businesses and run the Google & Meta ads that bring them customers. Working with businesses across India.",
   alternates: { canonical: "/about" },
 };
 

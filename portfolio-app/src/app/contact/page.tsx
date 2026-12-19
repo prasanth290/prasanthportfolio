@@ -9,7 +9,7 @@ import { PROCESS_STEPS } from "@/components/marketing/ProcessSteps";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Get a Free Website Quote | GrowthSite Chennai",
+  title: "Get a Free Website Quote | GrowthSite",
   description:
     "Tell me about your business and get a fixed-price quote for your website, online store or ads on WhatsApp. Free consultation, no obligation.",
   alternates: { canonical: "/contact" },
@@ -94,7 +94,7 @@ export default async function ContactPage() {
           </div>
 
           <div className="flex flex-col gap-2 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-amber-600" /> Chennai — working with businesses across India</span>
+            <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-amber-600" /> Working with businesses across India</span>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">

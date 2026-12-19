@@ -115,9 +115,9 @@ export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
   linkedin_url: "",
   notification_email: "prasanthofficial08@gmail.com",
   resume_url: "",
-  meta_title: "Website Design & Google Ads for Businesses in Chennai | GrowthSite",
+  meta_title: "Website & Software Development in India | GrowthSite",
   meta_description:
-    "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval.",
+    "Get a fast, mobile-friendly business website from ₹14,999 or custom software for billing, booking & CRM. Fixed price, pay 50% after approval. Across India.",
 };
 
 export const DEFAULT_PRIVACY_POLICY_PAGE = {

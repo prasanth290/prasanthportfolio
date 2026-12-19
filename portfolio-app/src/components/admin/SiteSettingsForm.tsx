@@ -25,10 +25,10 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
     stat_projects_delivered: initialSettings.stat_projects_delivered || "12+",
     stat_live_demos: initialSettings.stat_live_demos || "4+",
     stat_code_ownership: initialSettings.stat_code_ownership || "100%",
-    meta_title: initialSettings.meta_title || "Website Design & Google Ads for Businesses in Chennai | GrowthSite",
+    meta_title: initialSettings.meta_title || "Website & Software Development in India | GrowthSite",
     meta_description:
       initialSettings.meta_description ||
-      "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.",
+      "Get a fast, mobile-friendly business website from ₹14,999 or custom software for billing, booking & CRM. Fixed price, pay 50% after approval. Across India.",
     ga4_id: initialSettings.ga4_id || "",
     meta_pixel_id: initialSettings.meta_pixel_id || "",
     google_ads_id: initialSettings.google_ads_id || "",
@@ -317,6 +317,9 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block">
               Default Meta Title
+              <span className={`ml-2 normal-case tracking-normal font-medium ${settings.meta_title.length > 60 ? "text-rose-600" : "text-slate-400"}`}>
+                {settings.meta_title.length}/60
+              </span>
             </label>
             <input
               type="text"
@@ -329,6 +332,9 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block">
               Default Meta Description
+              <span className={`ml-2 normal-case tracking-normal font-medium ${settings.meta_description.length > 160 ? "text-rose-600" : "text-slate-400"}`}>
+                {settings.meta_description.length}/160
+              </span>
             </label>
             <textarea
               rows={3}
@@ -337,6 +343,10 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
               className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#c5a059] transition-all"
             />
           </div>
+          <p className="text-[11px] text-slate-500">
+            Shown in Google search results. Keep the title under 60 characters and the description under 160 so Google
+            doesn&apos;t cut them off. Changes appear on the live site within about 5 minutes.
+          </p>
         </div>
       </div>
 

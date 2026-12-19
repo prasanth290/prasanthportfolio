@@ -21,9 +21,9 @@ export const viewport = {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://growthsite.in";
 
-const DEFAULT_TITLE = "Website Design & Google Ads for Businesses in Chennai | GrowthSite";
+const DEFAULT_TITLE = "Website & Software Development in India | GrowthSite";
 const DEFAULT_DESCRIPTION =
-  "Fast, mobile-friendly business websites from ₹14,999, plus Google & Meta ads that bring enquiries. Fixed prices, pay on approval. Chennai-based, working across India.";
+  "Get a fast, mobile-friendly business website from ₹14,999 or custom software for billing, booking & CRM. Fixed price, pay 50% after approval. Across India.";
 
 // Title and description come from Admin -> Settings (SEO), falling back to the defaults above.
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,12 +40,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const baseMetadata: Metadata = {
   keywords: [
-    "website design chennai",
-    "website developer chennai",
+    "website design india",
+    "website development company india",
+    "software development india",
     "small business website india",
     "google ads for business",
     "clinic website design",
-    "website and digital marketing chennai",
+    "custom software development india",
   ],
   authors: [{ name: "Prasanth" }],
   metadataBase: new URL(SITE_URL),
@@ -79,11 +80,11 @@ export default async function RootLayout({
         name: "GrowthSite — Websites & Digital Marketing",
         url: SITE_URL,
         description:
-          "Website design, Google & Meta ads, online stores and custom business software for businesses in Chennai and across India.",
+          "Website design, Google & Meta ads, online stores and custom business software for businesses across India.",
         priceRange: "₹₹",
         telephone: contact.phone,
         email: contact.email,
-        areaServed: ["Chennai", "Tamil Nadu", "India"],
+        areaServed: { "@type": "Country", name: "India" },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Chennai",
