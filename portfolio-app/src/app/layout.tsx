@@ -4,7 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { QuickContactWidget } from "@/components/ui/QuickContactWidget";
-import { Analytics } from "@/components/analytics/Analytics";
+import { Analytics, GTM_ID } from "@/components/analytics/Analytics";
 import { getSafeSiteSettings } from "@/lib/db";
 import { getContactLinks } from "@/lib/contact-links";
 
@@ -110,6 +110,14 @@ export default async function RootLayout({
         />
       </head>
       <body className="bg-white text-slate-800 min-h-screen flex flex-col antialiased selection:bg-amber-100 selection:text-amber-900">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <Navbar />
         <main className="flex-1 pt-20">{children}</main>
         <Footer

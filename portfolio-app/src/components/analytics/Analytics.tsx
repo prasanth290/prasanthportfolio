@@ -7,6 +7,8 @@ const ADS_RE = /^AW-\d{6,15}$/;
 const PIXEL_RE = /^\d{6,20}$/;
 const LABEL_RE = /^[A-Za-z0-9_-]{4,40}$/;
 
+export const GTM_ID = "GTM-MT4ZG3G3";
+
 export function Analytics({ settings }: { settings: Record<string, string> }) {
   const ga4 = GA4_RE.test(settings.ga4_id?.trim() || "") ? settings.ga4_id.trim() : "";
   const ads = ADS_RE.test(settings.google_ads_id?.trim() || "") ? settings.google_ads_id.trim() : "";
@@ -22,6 +24,14 @@ export function Analytics({ settings }: { settings: Record<string, string> }) {
     <>
       <Script id="tracking-config" strategy="afterInteractive">
         {`window.__TRACKING__=${trackingConfig};`}
+      </Script>
+
+      {/* Google Tag Manager */}
+      <Script id="gtm-init" strategy="afterInteractive">
+        {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`}
       </Script>
 
       {gtagId && (
