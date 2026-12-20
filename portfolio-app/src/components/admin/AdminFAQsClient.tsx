@@ -1,11 +1,12 @@
 "use client";
 
+import type { FAQ } from "@prisma/client";
 import { useRef, useState } from "react";
 import { Plus, Trash2, Edit3, CheckCircle2, AlertCircle, Loader2, Download } from "lucide-react";
 import { DEFAULT_FAQS } from "@/lib/default-faqs";
 
-export function AdminFAQsClient({ initialFaqs }: { initialFaqs: any[] }) {
-  const [items, setItems] = useState<any[]>(initialFaqs);
+export function AdminFAQsClient({ initialFaqs }: { initialFaqs: FAQ[] }) {
+  const [items, setItems] = useState<FAQ[]>(initialFaqs);
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
 
@@ -33,7 +34,7 @@ export function AdminFAQsClient({ initialFaqs }: { initialFaqs: any[] }) {
     setEditId(null);
   };
 
-  const handleEdit = (item: any) => {
+  const handleEdit = (item: FAQ) => {
     setFormData({
       question: item.question,
       answer: item.answer,
@@ -51,7 +52,7 @@ export function AdminFAQsClient({ initialFaqs }: { initialFaqs: any[] }) {
     setImporting(true);
     setError("");
     setSuccess("");
-    const created: any[] = [];
+    const created: FAQ[] = [];
     try {
       for (const [i, faq] of DEFAULT_FAQS.entries()) {
         const res = await fetch("/api/faqs", {
@@ -71,9 +72,9 @@ export function AdminFAQsClient({ initialFaqs }: { initialFaqs: any[] }) {
       }
       setSuccess(`Imported ${created.length} FAQs. You can now edit or delete them below.`);
       setTimeout(() => setSuccess(""), 4000);
-    } catch (err: any) {
+    } catch (err) {
       setError(
-        `${err.message || "Import failed"}${created.length ? ` (${created.length} imported before the error)` : ""}`
+        `${err instanceof Error && err.message ? err.message : "Import failed"}${created.length ? ` (${created.length} imported before the error)` : ""}`
       );
     } finally {
       setItems((prev) => [...prev, ...created]);
@@ -114,8 +115,8 @@ export function AdminFAQsClient({ initialFaqs }: { initialFaqs: any[] }) {
 
       resetForm();
       setTimeout(() => setSuccess(""), 3000);
-    } catch (err: any) {
-      setError(err.message || "An error occurred");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "An error occurred");
     } finally {
       setSaving(false);
     }
@@ -128,7 +129,7 @@ export function AdminFAQsClient({ initialFaqs }: { initialFaqs: any[] }) {
       const res = await fetch(`/api/faqs/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Failed to delete");
       setItems(items.filter((it) => it.id !== id));
-    } catch (err) {
+    } catch {
       alert("Failed to delete FAQ");
     }
   };

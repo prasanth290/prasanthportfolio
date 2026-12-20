@@ -1,11 +1,12 @@
 "use client";
 
+import type { Page } from "@prisma/client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, Loader2, AlertCircle, FileText, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-export function PageForm({ initialData }: { initialData?: any }) {
+export function PageForm({ initialData }: { initialData?: Partial<Page> | null }) {
   const router = useRouter();
   const isEditing = Boolean(initialData?.id);
 
@@ -60,8 +61,8 @@ export function PageForm({ initialData }: { initialData?: any }) {
 
       router.push("/admin/pages");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message || "Error saving page.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Error saving page.");
       setSaving(false);
     }
   };

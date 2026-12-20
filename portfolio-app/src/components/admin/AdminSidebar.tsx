@@ -1,5 +1,6 @@
 "use client";
 
+import type { JWTPayload } from "@/lib/auth";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -21,7 +22,7 @@ import {
   Shield,
 } from "lucide-react";
 
-export function AdminSidebar({ session }: { session: any }) {
+export function AdminSidebar({ session }: { session: JWTPayload | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);

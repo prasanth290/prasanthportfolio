@@ -1,3 +1,4 @@
+import type { Project } from "@prisma/client";
 import { redirect, notFound } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma, FALLBACK_PROJECTS } from "@/lib/db";
@@ -10,7 +11,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
   }
 
   const { id } = await params;
-  let project: any = null;
+  let project: Project | null = null;
   try {
     project = await prisma.project.findUnique({ where: { id } });
   } catch (e) {

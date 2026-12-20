@@ -1,10 +1,11 @@
 "use client";
 
+import type { Testimonial } from "@prisma/client";
 import { useState } from "react";
 import { Plus, Trash2, Edit3, Star, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
-export function AdminTestimonialsClient({ initialTestimonials }: { initialTestimonials: any[] }) {
-  const [items, setItems] = useState<any[]>(initialTestimonials);
+export function AdminTestimonialsClient({ initialTestimonials }: { initialTestimonials: Testimonial[] }) {
+  const [items, setItems] = useState<Testimonial[]>(initialTestimonials);
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
 
@@ -36,7 +37,7 @@ export function AdminTestimonialsClient({ initialTestimonials }: { initialTestim
     setEditId(null);
   };
 
-  const handleEdit = (item: any) => {
+  const handleEdit = (item: Testimonial) => {
     setFormData({
       clientName: item.clientName,
       clientRole: item.clientRole,
@@ -79,8 +80,8 @@ export function AdminTestimonialsClient({ initialTestimonials }: { initialTestim
 
       resetForm();
       setTimeout(() => setSuccess(""), 3000);
-    } catch (err: any) {
-      setError(err.message || "An error occurred");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "An error occurred");
     } finally {
       setSaving(false);
     }
@@ -93,7 +94,7 @@ export function AdminTestimonialsClient({ initialTestimonials }: { initialTestim
       const res = await fetch(`/api/testimonials/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Failed to delete");
       setItems(items.filter((it) => it.id !== id));
-    } catch (err) {
+    } catch {
       alert("Failed to delete testimonial");
     }
   };

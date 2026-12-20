@@ -157,11 +157,10 @@ export async function POST(req: Request) {
     else if (category === "Booking") businessType = `Healthcare & Service Appointment Business (${domainHost})`;
     else if (category === "CRM") businessType = `B2B Enterprise & Operational Dashboard (${domainHost})`;
 
-    const problemSolved = metaDesc
-      ? `Eliminated manual administrative friction: "${metaDesc.length > 110 ? metaDesc.substring(0, 107) + "..." : metaDesc}"`
-      : `Manual paper processes, fragmented data tracking, and operational visibility bottlenecks for ${siteNameCapitalized}.`;
-
-    const keyResults = `Automated core operational workflows for ${domainHost}, cutting manual processing times by over 80% with instant data synchronization.`;
+    // "Problem solved" and "Key results" are claims about real client work, so they are left blank for
+    // you to fill in with true details. Auto-generated numbers here would be shown publicly as fact.
+    const problemSolved = "";
+    const keyResults = "";
 
     // 6. Tech Stack Inference
     const techStack: string[] = ["Next.js", "TypeScript", "Tailwind CSS"];
@@ -231,7 +230,7 @@ Test the active deployed application directly via the **View Live Demo** link be
         coverImage,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Auto-fill error:", error);
     return NextResponse.json({ error: "Failed to auto-fill details from URL." }, { status: 500 });
   }

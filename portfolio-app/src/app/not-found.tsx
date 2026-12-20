@@ -24,7 +24,7 @@ export default function NotFound() {
             Page Not Found
           </h2>
           <p className="text-slate-600 text-base max-w-md mx-auto leading-relaxed">
-            The page or project case study you're looking for doesn't exist, was renamed, or has been moved.
+            The page or project case study you&apos;re looking for doesn&apos;t exist, was renamed, or has been moved.
           </p>
         </div>
 

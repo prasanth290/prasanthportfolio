@@ -5,7 +5,7 @@ import { DEFAULT_PHONE } from "@/lib/site-defaults";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { MessageSquare, Phone, X, MessageCircle, ArrowUpRight, Sparkles } from "lucide-react";
+import { MessageSquare, Phone, X, MessageCircle, ArrowUpRight } from "lucide-react";
 import { trackContactClick } from "@/lib/track";
 
 export function QuickContactWidget({

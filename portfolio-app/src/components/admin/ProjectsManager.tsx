@@ -1,5 +1,6 @@
 "use client";
 
+import type { Project } from "@prisma/client";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,7 +17,7 @@ import {
   FolderKanban,
 } from "lucide-react";
 
-export function ProjectsManager({ initialProjects }: { initialProjects: any[] }) {
+export function ProjectsManager({ initialProjects }: { initialProjects: Project[] }) {
   const [projects, setProjects] = useState(initialProjects);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -46,7 +47,7 @@ export function ProjectsManager({ initialProjects }: { initialProjects: any[] })
     }
   };
 
-  const toggleFeatured = async (project: any) => {
+  const toggleFeatured = async (project: Project) => {
     const newFeatured = !project.isFeatured;
     try {
       const res = await fetch(`/api/projects/${project.id}`, {

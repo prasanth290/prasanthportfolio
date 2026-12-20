@@ -1,8 +1,9 @@
+import type { Testimonial } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { Star, MessageSquareQuote, CheckCircle2, Clock } from "lucide-react";
 
 export async function TestimonialSection() {
-  let testimonials: any[] = [];
+  let testimonials: Testimonial[] = [];
   try {
     testimonials = await prisma.testimonial.findMany({
       where: { isPublished: true },

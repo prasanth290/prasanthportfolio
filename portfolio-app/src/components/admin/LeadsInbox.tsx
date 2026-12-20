@@ -1,5 +1,6 @@
 "use client";
 
+import type { Lead } from "@prisma/client";
 import { useState } from "react";
 import {
   Inbox,
@@ -8,19 +9,15 @@ import {
   Mail,
   Phone,
   Trash2,
-  CheckCircle,
   X,
-  FileText,
   Save,
-  MessageSquare,
-  Sparkles,
 } from "lucide-react";
 
-export function LeadsInbox({ initialLeads }: { initialLeads: any[] }) {
+export function LeadsInbox({ initialLeads }: { initialLeads: Lead[] }) {
   const [leads, setLeads] = useState(initialLeads);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
-  const [selectedLead, setSelectedLead] = useState<any | null>(null);
+  const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [notes, setNotes] = useState("");
 
   const handleStatusChange = async (id: string, newStatus: string) => {
@@ -59,7 +56,7 @@ export function LeadsInbox({ initialLeads }: { initialLeads: any[] }) {
         setSelectedLead({ ...selectedLead, notes });
         alert("Notes saved successfully.");
       }
-    } catch (e) {
+    } catch {
       alert("Failed to save notes.");
     }
   };
@@ -72,7 +69,7 @@ export function LeadsInbox({ initialLeads }: { initialLeads: any[] }) {
         setLeads((prev) => prev.filter((l) => l.id !== id));
         if (selectedLead?.id === id) setSelectedLead(null);
       }
-    } catch (e) {
+    } catch {
       alert("Error deleting lead.");
     }
   };

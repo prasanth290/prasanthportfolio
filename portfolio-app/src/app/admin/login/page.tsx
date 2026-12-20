@@ -38,8 +38,8 @@ export default function AdminLoginPage() {
 
       router.push("/admin");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message || "Invalid credentials.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Invalid credentials.");
     } finally {
       setLoading(false);
     }

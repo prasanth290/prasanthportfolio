@@ -1,3 +1,4 @@
+import type { Page } from "@prisma/client";
 import { redirect, notFound } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma, DEFAULT_PRIVACY_POLICY_PAGE } from "@/lib/db";
@@ -10,7 +11,7 @@ export default async function EditPageAdmin({ params }: { params: Promise<{ id: 
   }
 
   const { id } = await params;
-  let page: any = null;
+  let page: Page | null = null;
 
   try {
     page = await prisma.page.findUnique({ where: { id } });

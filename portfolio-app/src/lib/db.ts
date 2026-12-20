@@ -1,3 +1,4 @@
+import type { Project } from "@prisma/client";
 import { DEFAULT_PHONE, PLACEHOLDER_PHONES } from "@/lib/site-defaults";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact-links";
 import { PrismaClient } from "@prisma/client";
@@ -14,7 +15,7 @@ export const prisma =
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 
-export const FALLBACK_PROJECTS: any[] = [];
+export const FALLBACK_PROJECTS: Project[] = [];
 
 import { cache } from "react";
 

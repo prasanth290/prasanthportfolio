@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { getSafeProjects, getSafeProjectBySlug } from "@/lib/db";
 import {
@@ -13,9 +12,6 @@ import {
   Building,
   AlertTriangle,
   TrendingUp,
-  Clock,
-  Zap,
-  Layers,
 } from "lucide-react";
 import { LightboxGallery } from "@/components/projects/LightboxGallery";
 
@@ -46,7 +42,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!rawProject || rawProject.status === "DRAFT") {
     notFound();
   }
-  const project = rawProject as any;
+  const project = rawProject;
 
   const techStackList = JSON.parse(project.techStack || "[]");
   const galleryImagesList = JSON.parse(project.galleryImages || "[]");
@@ -114,39 +110,6 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <div className="text-xs font-bold text-blue-900 leading-snug">{project.keyResults}</div>
             </div>
           )}
-        </div>
-
-        {/* Outcome & Delivery Proof Strip */}
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
-              <Clock className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-semibold uppercase">Delivery Speed</div>
-              <div className="font-bold text-[#0a192f]">{project.deliveryTimeline || "Delivered in 18 Days"}</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center shrink-0">
-              <Zap className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-semibold uppercase">Performance Metric</div>
-              <div className="font-bold text-[#0a192f]">{project.performanceMetric || "98/100 Mobile Speed & Sub-second API"}</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
-              <Layers className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-semibold uppercase">Scope Delivered</div>
-              <div className="font-bold text-[#0a192f]">{project.scopeShipped || "Full Custom Web Software Suite"}</div>
-            </div>
-          </div>
         </div>
 
         <p className="text-slate-600 text-base sm:text-lg max-w-3xl leading-relaxed">

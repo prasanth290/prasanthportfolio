@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { prisma, getFilteredFallbackProjects } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
@@ -10,7 +11,7 @@ export async function GET(req: Request) {
     const status = searchParams.get("status");
     const featured = searchParams.get("featured");
 
-    const where: any = {};
+    const where: Prisma.ProjectWhereInput = {};
     if (category && category !== "All") {
       where.category = category;
     }
@@ -75,7 +76,7 @@ export async function POST(req: Request) {
     }
 
     const finalTitle = title.trim();
-    let baseSlug = (slug || finalTitle)
+    const baseSlug = (slug || finalTitle)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "") || `project-${Date.now()}`;
@@ -116,7 +117,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, project });
-  } catch (error: any) {
+  } catch (error) {
     console.error("POST /api/projects error:", error);
     return NextResponse.json({ error: "Failed to create project" }, { status: 500 });
   }

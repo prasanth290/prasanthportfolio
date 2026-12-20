@@ -1,3 +1,4 @@
+import type { FAQ } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -11,7 +12,7 @@ export default async function AdminFAQsPage() {
     redirect("/admin/login");
   }
 
-  let faqs: any[] = [];
+  let faqs: FAQ[] = [];
   try {
     faqs = await prisma.fAQ.findMany({
       orderBy: { displayOrder: "asc" },

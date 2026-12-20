@@ -1,10 +1,11 @@
 "use client";
 
+import type { Page } from "@prisma/client";
 import { useState } from "react";
 import Link from "next/link";
 import { Plus, Search, ExternalLink, Edit, Trash2, CheckCircle, XCircle, FileText, Lock } from "lucide-react";
 
-export function PagesManager({ initialPages }: { initialPages: any[] }) {
+export function PagesManager({ initialPages }: { initialPages: Page[] }) {
   const [pages, setPages] = useState(initialPages);
   const [search, setSearch] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);

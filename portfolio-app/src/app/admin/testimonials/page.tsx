@@ -1,3 +1,4 @@
+import type { Testimonial } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -11,7 +12,7 @@ export default async function AdminTestimonialsPage() {
     redirect("/admin/login");
   }
 
-  let testimonials: any[] = [];
+  let testimonials: Testimonial[] = [];
   try {
     testimonials = await prisma.testimonial.findMany({
       orderBy: { displayOrder: "asc" },

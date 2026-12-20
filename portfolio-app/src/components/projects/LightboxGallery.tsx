@@ -9,7 +9,6 @@ import {
   ChevronRight,
   ZoomIn,
   ZoomOut,
-  RotateCcw,
   Lock,
   Play,
   Pause,

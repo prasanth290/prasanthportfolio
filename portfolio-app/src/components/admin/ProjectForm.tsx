@@ -1,5 +1,6 @@
 "use client";
 
+import type { Project } from "@prisma/client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -7,7 +8,7 @@ import { needsUnoptimized } from "@/lib/image-hosts";
 import { Upload, X, Save, Loader2, AlertCircle, Wand2, Link2, CheckCircle2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-export function ProjectForm({ initialData }: { initialData?: any }) {
+export function ProjectForm({ initialData }: { initialData?: Partial<Project> | null }) {
   const router = useRouter();
   const isEditing = Boolean(initialData?.id);
 
@@ -92,8 +93,8 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
 
       setAutoFillSuccess(true);
       setTimeout(() => setAutoFillSuccess(false), 5000);
-    } catch (err: any) {
-      setError(err.message || "Failed to auto-fill details from URL.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Failed to auto-fill details from URL.");
     } finally {
       setAutoFilling(false);
     }
@@ -138,8 +139,8 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
       } else {
         setGalleryImages([...galleryImages, data.url]);
       }
-    } catch (err: any) {
-      setError(err.message || "Image upload failed.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Image upload failed.");
     } finally {
       setUploading(false);
     }
@@ -171,7 +172,7 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
     };
 
     try {
-      const url = isEditing ? `/api/projects/${initialData.id}` : "/api/projects";
+      const url = isEditing && initialData?.id ? `/api/projects/${initialData.id}` : "/api/projects";
       const method = isEditing ? "PUT" : "POST";
 
       const res = await fetch(url, {
@@ -183,9 +184,10 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save project.");
 
-      window.location.href = "/admin/projects";
-    } catch (err: any) {
-      setError(err.message || "Error saving project.");
+      router.push("/admin/projects");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Error saving project.");
       setSaving(false);
     }
   };

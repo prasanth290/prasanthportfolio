@@ -1,3 +1,4 @@
+import type { Lead } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -12,7 +13,7 @@ export default async function AdminLeadsPage() {
   }
 
   // Real leads only: no demo placeholders, so the inbox and CSV never mix in fake data.
-  let leads: any[] = [];
+  let leads: Lead[] = [];
 
   try {
     const dbLeads = await prisma.lead.findMany({

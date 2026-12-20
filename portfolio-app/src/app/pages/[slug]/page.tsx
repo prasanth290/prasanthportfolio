@@ -1,7 +1,7 @@
 import { DEFAULT_PHONE } from "@/lib/site-defaults";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, FileText, ShieldCheck } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
 import { getSafePageBySlug, getSafeSiteSettings } from "@/lib/db";
 
 export const revalidate = 300;

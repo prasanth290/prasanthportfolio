@@ -1,3 +1,4 @@
+import type { Page } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma, DEFAULT_PRIVACY_POLICY_PAGE } from "@/lib/db";
@@ -5,7 +6,7 @@ import { prisma, DEFAULT_PRIVACY_POLICY_PAGE } from "@/lib/db";
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    let page: any = await prisma.page.findUnique({ where: { id } });
+    let page: Page | typeof DEFAULT_PRIVACY_POLICY_PAGE | null = await prisma.page.findUnique({ where: { id } });
     if (!page && (id === "privacy-policy-default" || id === "privacy-policy")) {
       page = DEFAULT_PRIVACY_POLICY_PAGE;
     }

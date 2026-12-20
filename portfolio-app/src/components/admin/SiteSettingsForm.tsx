@@ -4,7 +4,7 @@ import { DEFAULT_PHONE } from "@/lib/site-defaults";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Save, Loader2, CheckCircle2, AlertCircle, Settings, Globe, Phone, Shield, BarChart3 } from "lucide-react";
+import { Save, Loader2, CheckCircle2, AlertCircle, Globe, Phone, Shield, BarChart3 } from "lucide-react";
 
 export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<string, string> }) {
   const router = useRouter();
@@ -61,8 +61,8 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: Record<
       setSuccess(true);
       router.refresh();
       setTimeout(() => setSuccess(false), 3000);
-    } catch (err: any) {
-      setError(err.message || "Error saving settings.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Error saving settings.");
     } finally {
       setSaving(false);
     }

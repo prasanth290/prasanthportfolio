@@ -112,9 +112,9 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
     console.log(`Prisma delete project ${id}: ${res.count} record(s) removed.`);
 
     return NextResponse.json({ success: true, message: "Project deleted successfully" });
-  } catch (error: any) {
+  } catch (error) {
     console.error("DELETE /api/projects/[id] error:", error);
-    const msg = error?.message || "";
+    const msg = error instanceof Error ? error.message : "";
     if (msg.includes("Authentication failed") || msg.includes("provided database credentials")) {
       return NextResponse.json(
         { error: "Supabase Password Error: The database password in your Vercel DATABASE_URL is incorrect. Please reset your password in Supabase Dashboard (Settings -> Database), update DATABASE_URL in Vercel, and redeploy." },
