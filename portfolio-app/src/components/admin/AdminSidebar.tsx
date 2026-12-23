@@ -3,9 +3,9 @@
 import type { JWTPayload } from "@/lib/auth";
 import { useState } from "react";
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Code2,
   LayoutDashboard,
   FolderKanban,
   Inbox,
@@ -53,9 +53,7 @@ export function AdminSidebar({ session }: { session: JWTPayload | null }) {
       {/* Mobile Top App Bar */}
       <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-200/90 shadow-sm sticky top-0 z-40">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center text-slate-950 font-bold shadow-sm">
-            <Code2 className="w-4 h-4 stroke-[2.5]" />
-          </div>
+          <LogoMark className="w-8 h-8 rounded-lg shrink-0 shadow-md shadow-slate-900/15" />
           <div>
             <span className="font-extrabold text-[#0a192f] text-sm">Studio Admin</span>
             <div className="text-[10px] text-[#c5a059] font-medium">GrowthSite</div>
@@ -89,9 +87,7 @@ export function AdminSidebar({ session }: { session: JWTPayload | null }) {
           {/* Brand Logo & Studio Identity */}
           <div className="flex items-center justify-between">
             <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                <Code2 className="w-5 h-5 stroke-[2.5]" />
-              </div>
+              <LogoMark className="w-9 h-9 rounded-xl shrink-0 shadow-md shadow-slate-900/15 group-hover:scale-105 transition-transform" />
               <div>
                 <span className="font-extrabold text-[#0a192f] text-base group-hover:text-amber-600 transition-colors">
                   Studio Admin

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { usePathname } from "next/navigation";
-import { Code2, Mail, MessageCircle, Phone, MapPin } from "lucide-react";
+import { Mail, MessageCircle, Phone, MapPin } from "lucide-react";
 import { trackContactClick } from "@/lib/track";
 
 interface FooterProps {
@@ -24,9 +25,7 @@ export function Footer({ phone, callHref, whatsappHref, email, emailHref, linked
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-200">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center text-slate-950 shadow-md shadow-amber-500/20">
-                <Code2 className="w-5 h-5 stroke-[2.5]" />
-              </div>
+              <LogoMark className="w-9 h-9 rounded-xl shrink-0 shadow-md shadow-slate-900/15" />
               <span className="font-bold text-lg text-[#0a192f]">
                 Growth<span className="text-amber-600">Site</span>
               </span>

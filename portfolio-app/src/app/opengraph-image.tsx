@@ -21,7 +21,7 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#020617",
+          backgroundColor: "#0a192f",
           padding: "60px 80px",
           color: "white",
           fontFamily: "sans-serif",
@@ -29,25 +29,22 @@ export default async function Image() {
       >
         {/* Header Branding */}
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          <div
-            style={{
-              width: "48px",
-              height: "48px",
-              borderRadius: "14px",
-              background: "linear-gradient(to top right, #06b6d4, #34d399)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#020617",
-              fontWeight: "bold",
-              fontSize: "24px",
-            }}
-          >
-            &lt;/&gt;
-          </div>
+          <svg width="56" height="56" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#f59e0b" />
+                <stop offset="1" stopColor="#fcd34d" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="#0a192f" stroke="#1e3a5f" strokeWidth="2" />
+            <g transform="translate(32 33) scale(0.9) translate(-32 -32)">
+              <path d="M39 16.8 A17 17 0 1 0 49 35 L35 35" fill="none" stroke="#ffffff" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M35 35 L51.5 18.5 M42.5 16 L52.5 16 L52.5 26" fill="none" stroke="url(#g)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          </svg>
           <div style={{ display: "flex", alignItems: "center", fontSize: "28px", fontWeight: "bold", letterSpacing: "-0.5px" }}>
             <span>Growth</span>
-            <span style={{ color: "#34d399" }}>Site</span>
+            <span style={{ color: "#fbbf24" }}>Site</span>
           </div>
         </div>
 
@@ -60,8 +57,8 @@ export default async function Image() {
               fontWeight: "600",
               letterSpacing: "2px",
               textTransform: "uppercase",
-              color: "#34d399",
-              background: "rgba(52, 211, 153, 0.1)",
+              color: "#fbbf24",
+              background: "rgba(251, 191, 36, 0.1)",
               border: "1px solid rgba(52, 211, 153, 0.3)",
               padding: "6px 16px",
               borderRadius: "20px",
@@ -102,7 +99,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex" }}>Fixed price • Pay 50% after approval</div>
-          <div style={{ display: "flex", color: "#34d399", fontWeight: "600" }}>growthsite.in</div>
+          <div style={{ display: "flex", color: "#fbbf24", fontWeight: "600" }}>growthsite.in</div>
         </div>
       </div>
     ),

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { usePathname } from "next/navigation";
-import { Code2, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -20,9 +21,7 @@ export function Navbar() {
       <header className="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center text-slate-950 shadow-md shadow-amber-500/20">
-              <Code2 className="w-5 h-5 stroke-[2.5]" />
-            </div>
+            <LogoMark className="w-10 h-10 rounded-xl shrink-0 shadow-md shadow-slate-900/15" />
             <span className="font-bold text-lg text-[#0a192f] tracking-tight">
               Growth<span className="text-amber-600">Site</span>
             </span>
@@ -52,9 +51,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
-              <Code2 className="w-5 h-5 stroke-[2.5]" />
-            </div>
+            <LogoMark className="w-10 h-10 rounded-xl shrink-0 shadow-md shadow-slate-900/15 group-hover:scale-105 transition-transform" />
             <div className="flex flex-col">
               <span className="font-bold text-lg text-[#0a192f] tracking-tight leading-none group-hover:text-amber-600 transition-colors">
                 Growth<span className="text-amber-600">Site</span>
