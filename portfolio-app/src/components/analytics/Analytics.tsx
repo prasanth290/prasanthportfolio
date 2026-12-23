@@ -7,7 +7,7 @@ const ADS_RE = /^AW-\d{6,15}$/;
 const PIXEL_RE = /^\d{6,20}$/;
 const LABEL_RE = /^[A-Za-z0-9_-]{4,40}$/;
 
-export const GTM_ID = "GTM-MT4ZG3G3";
+export const GTM_ID = "GTM-KQ5LJLQ6";
 
 export function Analytics({ settings }: { settings: Record<string, string> }) {
   const ga4 = GA4_RE.test(settings.ga4_id?.trim() || "") ? settings.ga4_id.trim() : "";
