@@ -2,6 +2,7 @@ import type { Project } from "@prisma/client";
 import { DEFAULT_PHONE, PLACEHOLDER_PHONES } from "@/lib/site-defaults";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact-links";
 import { PrismaClient } from "@prisma/client";
+import { queryOrThrow } from "@/lib/db-retry";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -83,26 +84,12 @@ export async function getAllAdminProjects() {
   }
 }
 
+/** Returns null only when the project really doesn't exist; throws if the database can't answer. */
 export const getSafeProjectBySlug = cache(async (slug: string) => {
   if (!slug || slug.toLowerCase().includes("aeoncare") || slug.toLowerCase().includes("health-care")) {
     return null;
   }
-  try {
-    const project = await withDbTimeout(
-      prisma.project.findUnique({ where: { slug } }),
-      2500,
-      undefined
-    );
-
-    if (project !== undefined) {
-      return project;
-    }
-
-    return FALLBACK_PROJECTS.find((p) => p.slug === slug) || null;
-  } catch (e) {
-    console.warn("Prisma query failed for slug:", slug, e);
-    return FALLBACK_PROJECTS.find((p) => p.slug === slug) || null;
-  }
+  return queryOrThrow(() => prisma.project.findUnique({ where: { slug } }));
 });
 
 export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
@@ -300,13 +287,9 @@ export const getSafePageBySlug = cache(async (slug: string) => {
   const isPrivacy = slug === "privacy-policy";
   const isTerms = slug === "terms" || slug === "terms-and-conditions";
   try {
-    const page = await withDbTimeout(
-      prisma.page.findUnique({ where: { slug: isTerms ? "terms" : slug } }),
-      2500,
-      undefined
-    );
+    const page = await queryOrThrow(() => prisma.page.findUnique({ where: { slug: isTerms ? "terms" : slug } }));
 
-    if (page !== undefined && page !== null) {
+    if (page !== null) {
       return page;
     }
 
@@ -318,7 +301,8 @@ export const getSafePageBySlug = cache(async (slug: string) => {
     console.warn("Prisma query failed for page slug:", slug, e);
     if (isPrivacy) return DEFAULT_PRIVACY_POLICY_PAGE;
     if (isTerms) return DEFAULT_TERMS_PAGE;
-    return null;
+    // No built-in copy to show: fail instead of reporting an existing page as missing.
+    throw e;
   }
 });
 
