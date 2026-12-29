@@ -1,5 +1,6 @@
 "use client";
 
+import { realDemoCredentials } from "@/lib/demo-credentials";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -170,7 +171,7 @@ export function ProjectsGrid({ initialProjects }: { initialProjects: ProjectItem
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
 
-                      {project.demoCredentials && (
+                      {realDemoCredentials(project.demoCredentials) && (
                         <span className="text-[10px] text-amber-800 font-mono bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
                           Demo Credentials
                         </span>

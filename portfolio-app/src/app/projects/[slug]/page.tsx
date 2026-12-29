@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   TrendingUp,
 } from "lucide-react";
+import { realDemoCredentials } from "@/lib/demo-credentials";
 import { LightboxGallery } from "@/components/projects/LightboxGallery";
 
 export const revalidate = 300;
@@ -44,6 +45,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   }
   const project = rawProject;
 
+  const demoCredentials = realDemoCredentials(project.demoCredentials);
   const techStackList = JSON.parse(project.techStack || "[]");
   const galleryImagesList = JSON.parse(project.galleryImages || "[]");
   if (galleryImagesList.length === 0 && project.coverImage) {
@@ -79,13 +81,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {project.title}
         </h1>
 
-        {/* Case Study Meta Cards: Business Built For, Problem Solved, Key Results */}
+        {/* Case Study Meta Cards: Business Type, Problem Solved, Key Results */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           {project.businessType && (
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Building className="w-3.5 h-3.5" />
-                <span>Business Built For</span>
+                <span>Business Type</span>
               </div>
               <div className="text-xs font-bold text-[#0a192f] leading-snug">{project.businessType}</div>
             </div>
@@ -95,7 +97,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Operational Problem Solved</span>
+                <span>Goal</span>
               </div>
               <div className="text-xs font-medium text-slate-700 leading-snug">{project.problemSolved}</div>
             </div>
@@ -105,7 +107,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5" />
-                <span>Key Results & Impact</span>
+                <span>Results</span>
               </div>
               <div className="text-xs font-bold text-blue-900 leading-snug">{project.keyResults}</div>
             </div>
@@ -119,10 +121,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         {/* Action Bar (Live Demo + Credentials) */}
         <div className="glass-card p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center md:text-left w-full md:w-auto">
-            <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Live System Sandbox</div>
+            <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Live website</div>
             <div className="text-sm font-bold text-[#0a192f] flex items-center justify-center md:justify-start gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Working Product Deployment
+              See it in your browser
             </div>
           </div>
 
@@ -134,7 +136,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 rel="noreferrer"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-slate-950 font-bold text-sm hover:brightness-105 transition-all shadow-md flex items-center justify-center gap-2"
               >
-                <span>View Live Demo System</span>
+                <span>View Live Website</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
@@ -150,12 +152,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         </div>
 
         {/* Demo Credentials Box */}
-        {project.demoCredentials && (
+        {demoCredentials && (
           <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3 text-xs font-mono">
             <KeyRound className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
             <div>
-              <span className="font-bold uppercase tracking-wider block text-amber-800">Demo Account Login Access:</span>
-              <span className="text-slate-800">{project.demoCredentials}</span>
+              <span className="font-bold uppercase tracking-wider block text-amber-800">Demo login:</span>
+              <span className="text-slate-800">{demoCredentials}</span>
             </div>
           </div>
         )}
@@ -170,7 +172,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div className="lg:col-span-8 space-y-6">
           <div className="glass-card p-8 rounded-3xl border border-slate-200 space-y-6 shadow-sm">
             <h2 className="text-2xl font-bold text-[#0a192f] border-b border-slate-100 pb-4">
-              Detailed Case Study & Capabilities Delivered
+              About This Project
             </h2>
             <div className="prose max-w-none text-slate-700 text-sm leading-relaxed whitespace-pre-line">
               {project.fullDesc}
@@ -184,7 +186,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <div className="glass-card p-6 rounded-2xl border border-slate-200 space-y-4 shadow-sm">
             <div className="flex items-center gap-2 text-sm font-bold text-[#0a192f]">
               <Code2 className="w-4 h-4 text-amber-700" />
-              <span>Technologies Engineered</span>
+              <span>Technologies Used</span>
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
               {techStackList.map((tech: string, idx: number) => (
@@ -200,23 +202,23 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
           {/* Solution Highlights */}
           <div className="glass-card p-6 rounded-2xl border border-slate-200 space-y-3 shadow-sm">
-            <h3 className="text-sm font-bold text-[#0a192f]">Deliverables & Ownership</h3>
+            <h3 className="text-sm font-bold text-[#0a192f]">Included With Every New Project</h3>
             <ul className="space-y-2 text-xs text-slate-600">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
-                <span>Real Working System Tested Live</span>
+                <span>Mobile-friendly design</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
-                <span>Full Source Code Ownership Transfer</span>
+                <span>You own the code</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
-                <span>Custom Database Deployment</span>
+                <span>Unlimited changes until launch</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
-                <span>Customizable to Your Business Rules</span>
+                <span>Free bug fixes for 6 months</span>
               </li>
             </ul>
           </div>

@@ -110,9 +110,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
           {/* Central Security & URL Mockup Pill */}
           <div className="hidden sm:flex items-center gap-2 px-4 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] text-slate-600 font-mono shadow-inner">
             <Lock className="w-3 h-3 text-amber-700" />
-            <span className="text-slate-400">https://</span>
-            <span className="text-slate-700 font-semibold">{title.toLowerCase().replace(/[^a-z0-9]/g, "-").slice(0, 26)}</span>
-            <span className="text-amber-700 font-bold">.live-system</span>
+            <span className="text-slate-700 font-semibold">{title}</span>
           </div>
 
           {/* Controls Right */}
@@ -162,7 +160,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
             <div className="px-5 py-2.5 rounded-2xl bg-slate-900/90 border border-amber-400/40 text-white text-xs font-bold flex items-center gap-2.5 shadow-2xl backdrop-blur-md transform group-hover:translate-y-0 translate-y-2 transition-all">
               <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
-              <span>Click To Enlarge & Inspect System UI</span>
+              <span>Click to enlarge</span>
               <Maximize2 className="w-3.5 h-3.5 text-slate-400" />
             </div>
           </div>
@@ -205,7 +203,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
             </div>
 
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 backdrop-blur-md text-[11px] text-slate-400 font-mono">
-              <span>HD Production View</span>
+              <span>Full-size view</span>
             </div>
           </div>
         </div>

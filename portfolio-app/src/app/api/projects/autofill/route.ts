@@ -226,7 +226,7 @@ Test the active deployed application directly via the **View Live Demo** link be
         fullDesc,
         techStack: uniqueTechStack,
         demoUrl: targetUrl,
-        demoCredentials: "Role: Live Application | Access: Public Live Access Available",
+        demoCredentials: "",
         coverImage,
       },
     });
