@@ -7,6 +7,7 @@ export const metadata = {
   title: "Live Interactive System Demos | GrowthSite",
   description:
     "Test live working demonstrations of custom web applications with interactive Desktop, Tablet, and Mobile device viewport previews.",
+  alternates: { canonical: "/demos" },
 };
 
 export const revalidate = 300;

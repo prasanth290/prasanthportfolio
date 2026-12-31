@@ -11,6 +11,7 @@ export async function generateMetadata() {
   return {
     title: page?.metaTitle || "Privacy Policy | GrowthSite",
     description: page?.metaDescription || "Privacy Policy for Prasanth – Web Developer.",
+    alternates: { canonical: "/privacy-policy" },
   };
 }
 

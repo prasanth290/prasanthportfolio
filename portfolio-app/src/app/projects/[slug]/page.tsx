@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${project.title} | Case Study & Live Demo`,
     description: project.shortDesc,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 

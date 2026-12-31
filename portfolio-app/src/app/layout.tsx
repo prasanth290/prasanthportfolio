@@ -75,6 +75,15 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
+        // Tells Google which site name to show in search results.
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "GrowthSite",
+        alternateName: "growthsite.in",
+        url: `${SITE_URL}/`,
+        publisher: { "@id": `${SITE_URL}/#business` },
+      },
+      {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#business`,
         name: "GrowthSite — Websites & Digital Marketing",

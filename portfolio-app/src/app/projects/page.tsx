@@ -6,6 +6,7 @@ export const metadata = {
   title: "My Work — Websites & Projects | GrowthSite",
   description:
     "Websites, online stores and business software I've built for clients.",
+  alternates: { canonical: "/projects" },
 };
 
 export const revalidate = 300;

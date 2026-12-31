@@ -11,6 +11,7 @@ export async function generateMetadata() {
   return {
     title: page?.metaTitle || "Terms and Conditions | GrowthSite",
     description: page?.metaDescription || "Terms and Conditions for web development services provided by Prasanth – Web Developer.",
+    alternates: { canonical: "/terms" },
   };
 }
 
