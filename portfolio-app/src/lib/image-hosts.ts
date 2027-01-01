@@ -9,6 +9,11 @@ export const OPTIMIZED_IMAGE_HOSTS = [
   "images.unsplash.com",
 ];
 
+// Generic pictures that ship with the site (public/images), used until a project has its own cover.
+export function isStockImage(src: string | null | undefined): boolean {
+  return !src || src.startsWith("/images/");
+}
+
 function hostMatches(host: string, pattern: string): boolean {
   return pattern.startsWith("*.") ? host.endsWith(pattern.slice(1)) : host === pattern;
 }

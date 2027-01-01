@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import {
   Maximize2,
   X,
@@ -146,6 +147,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
         >
           <Image
             src={activeImage}
+            unoptimized={needsUnoptimized(activeImage)}
             alt={`${title} Preview Screen ${currentIndex + 1}`}
             fill
             sizes="(max-width: 1280px) 100vw, 1200px"
@@ -236,6 +238,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
                 >
                   <Image
                     src={img}
+                    unoptimized={needsUnoptimized(img)}
                     alt={`${title} screenshot ${idx + 1}`}
                     fill
                     sizes="(max-width: 768px) 50vw, 220px"
@@ -381,6 +384,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
             >
               <Image
                 src={activeImage}
+            unoptimized={needsUnoptimized(activeImage)}
                 alt={`${title} fullscreen inspection`}
                 fill
                 sizes="(max-width: 1536px) 95vw, 1400px"
@@ -449,6 +453,7 @@ export function LightboxGallery({ images, title }: LightboxGalleryProps) {
                   >
                     <Image
                       src={img}
+                    unoptimized={needsUnoptimized(img)}
                       alt={`Thumbnail ${idx + 1}`}
                       fill
                       sizes="80px"

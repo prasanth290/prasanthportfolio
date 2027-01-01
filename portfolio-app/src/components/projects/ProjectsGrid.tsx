@@ -1,6 +1,7 @@
 "use client";
 
 import { realDemoCredentials } from "@/lib/demo-credentials";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -114,6 +115,7 @@ export function ProjectsGrid({ initialProjects }: { initialProjects: ProjectItem
                 <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden">
                   <Image
                     src={project.coverImage}
+                    unoptimized={needsUnoptimized(project.coverImage)}
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

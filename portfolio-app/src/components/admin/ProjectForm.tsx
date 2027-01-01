@@ -4,8 +4,9 @@ import type { Project } from "@prisma/client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { needsUnoptimized } from "@/lib/image-hosts";
-import { Upload, X, Save, Loader2, AlertCircle, Wand2, Link2, CheckCircle2, ArrowLeft } from "lucide-react";
+import { isStockImage, needsUnoptimized } from "@/lib/image-hosts";
+import { uploadImage } from "@/lib/upload-image";
+import { Upload, X, Save, Loader2, AlertCircle, Wand2, Link2, CheckCircle2, ArrowLeft, ArrowRight, Images } from "lucide-react";
 import Link from "next/link";
 
 export function ProjectForm({ initialData }: { initialData?: Partial<Project> | null }) {
@@ -42,7 +43,8 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
   const [autoFilling, setAutoFilling] = useState(false);
   const [autoFillSuccess, setAutoFillSuccess] = useState(false);
 
-  const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState("");
+  const uploading = uploadStatus !== "";
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -111,39 +113,59 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
     setTechStack(techStack.filter((t) => t !== tag));
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, isCover = false) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // lets the same file be chosen again after an error
+    if (!file) return;
 
-    setUploading(true);
+    setUploadStatus("Uploading...");
     setError("");
-
     try {
-      const file = files[0];
-      if (file.size > 4 * 1024 * 1024) {
-        throw new Error("Image is too large. Please upload an image under 4 MB.");
-      }
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Upload failed");
-
-      if (isCover) {
-        setCoverImage(data.url);
-      } else {
-        setGalleryImages([...galleryImages, data.url]);
-      }
+      setCoverImage(await uploadImage(file));
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "Image upload failed.");
     } finally {
-      setUploading(false);
+      setUploadStatus("");
     }
+  };
+
+  const handleGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (files.length === 0) return;
+
+    setError("");
+    const uploaded: string[] = [];
+    const failed: string[] = [];
+    // One at a time keeps the chosen order, and one bad file doesn't stop the rest.
+    for (const [i, file] of files.entries()) {
+      setUploadStatus(`Uploading ${i + 1} of ${files.length}...`);
+      try {
+        const url = await uploadImage(file);
+        uploaded.push(url);
+        setGalleryImages((prev) => [...prev, url]);
+      } catch (err) {
+        failed.push(`${file.name}: ${err instanceof Error && err.message ? err.message : "Upload failed."}`);
+      }
+    }
+    // Replace the stock cover picture with the first real screenshot.
+    if (uploaded.length > 0) {
+      setCoverImage((prev) => (isStockImage(prev) ? uploaded[0] : prev));
+    }
+    if (failed.length > 0) {
+      setError(`${failed.length} of ${files.length} images could not be uploaded.\n${failed.join("\n")}`);
+    }
+    setUploadStatus("");
+  };
+
+  const moveGalleryImage = (index: number, step: -1 | 1) => {
+    setGalleryImages((prev) => {
+      const next = [...prev];
+      const target = index + step;
+      if (target < 0 || target >= next.length) return prev;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -268,7 +290,7 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
       {error && (
         <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
+          <span className="whitespace-pre-line">{error}</span>
         </div>
       )}
 
@@ -504,7 +526,7 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block">
-            Live Demo Deployment URL
+            Project Link (Optional)
           </label>
           <input
             type="url"
@@ -513,6 +535,9 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
             placeholder="https://demo.propflow-rental.com"
             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#c5a059] font-mono transition-all"
           />
+          <p className="text-[11px] text-slate-500">
+            Leave empty if there is no live link. The project still shows on the website, without a link button.
+          </p>
         </div>
 
         <div className="space-y-1.5">
@@ -555,21 +580,113 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
             <div className="flex items-center gap-3">
               <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0a192f] text-xs font-bold border border-slate-200 cursor-pointer transition-colors">
                 <Upload className="w-4 h-4 text-[#c5a059]" />
-                <span>{uploading ? "Uploading..." : "Upload New File"}</span>
+                <span>{uploadStatus || "Upload New File"}</span>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
-                  onChange={(e) => handleFileUpload(e, true)}
+                  onChange={handleCoverUpload}
                   className="hidden"
                   disabled={uploading}
                 />
               </label>
               <span className="text-[11px] text-slate-500">
-                Supports PNG, JPG, or WebP.
+                PNG, JPG or WebP. Large images are resized automatically.
               </span>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Gallery Images Upload */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+              Project Images {galleryImages.length > 0 && `(${galleryImages.length})`}
+            </h3>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Select several images at once. They show as a gallery on the project page, in this order.
+            </p>
+          </div>
+          <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0a192f] text-xs font-bold border border-slate-200 cursor-pointer transition-colors">
+            {uploading ? (
+              <Loader2 className="w-4 h-4 animate-spin text-[#c5a059]" />
+            ) : (
+              <Images className="w-4 h-4 text-[#c5a059]" />
+            )}
+            <span>{uploadStatus || "Add Images"}</span>
+            <input
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              onChange={handleGalleryUpload}
+              className="hidden"
+              disabled={uploading}
+            />
+          </label>
+        </div>
+
+        {galleryImages.length === 0 ? (
+          <div className="p-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center text-xs text-slate-500">
+            No project images yet. Only the cover image will be shown.
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            {galleryImages.map((img, idx) => (
+              <div key={`${img}-${idx}`} className="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <div className="relative aspect-[16/10] bg-slate-100">
+                  <Image
+                    src={img}
+                    unoptimized={needsUnoptimized(img)}
+                    alt={`Project image ${idx + 1}`}
+                    fill
+                    sizes="220px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex items-center justify-between p-1.5">
+                  <button
+                    type="button"
+                    onClick={() => moveGalleryImage(idx, -1)}
+                    disabled={idx === 0}
+                    aria-label={`Move image ${idx + 1} earlier`}
+                    className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                  {img === coverImage ? (
+                    <span className="text-[11px] font-bold text-amber-700">Cover</span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setCoverImage(img)}
+                      className="text-[11px] font-semibold text-slate-600 hover:text-[#0a192f] hover:underline cursor-pointer"
+                    >
+                      Use as cover
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setGalleryImages((prev) => prev.filter((_, i) => i !== idx))}
+                    aria-label={`Remove image ${idx + 1}`}
+                    className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveGalleryImage(idx, 1)}
+                    disabled={idx === galleryImages.length - 1}
+                    aria-label={`Move image ${idx + 1} later`}
+                    className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Full Description Markdown */}
@@ -587,6 +704,14 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
         />
       </div>
 
+      {/* Repeated here: the top of this long form is off screen when uploading or saving */}
+      {error && (
+        <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span className="whitespace-pre-line">{error}</span>
+        </div>
+      )}
+
       {/* Action Submit Button */}
       <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
         <button
@@ -599,7 +724,7 @@ export function ProjectForm({ initialData }: { initialData?: Partial<Project> | 
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || uploading}
           className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#d4af37] text-slate-950 font-bold text-xs hover:opacity-95 transition-all shadow-md shadow-[#c5a059]/20 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
         >
           {saving ? (

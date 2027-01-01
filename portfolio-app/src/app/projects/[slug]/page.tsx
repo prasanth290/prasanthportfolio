@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   TrendingUp,
 } from "lucide-react";
+import { isStockImage } from "@/lib/image-hosts";
 import { realDemoCredentials } from "@/lib/demo-credentials";
 import { LightboxGallery } from "@/components/projects/LightboxGallery";
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!project) return { title: "Project Not Found" };
 
   return {
-    title: `${project.title} | Case Study & Live Demo`,
+    title: `${project.title} | Case Study${project.demoUrl ? " & Live Demo" : ""}`,
     description: project.shortDesc,
     alternates: { canonical: `/projects/${project.slug}` },
   };
@@ -48,9 +49,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   const demoCredentials = realDemoCredentials(project.demoCredentials);
   const techStackList = JSON.parse(project.techStack || "[]");
-  const galleryImagesList = JSON.parse(project.galleryImages || "[]");
-  if (galleryImagesList.length === 0 && project.coverImage) {
-    galleryImagesList.push(project.coverImage);
+  const galleryImagesList: string[] = JSON.parse(project.galleryImages || "[]");
+  // The cover comes first, unless it is a stock picture and the project has its own images.
+  if (
+    project.coverImage &&
+    !galleryImagesList.includes(project.coverImage) &&
+    (galleryImagesList.length === 0 || !isStockImage(project.coverImage))
+  ) {
+    galleryImagesList.unshift(project.coverImage);
   }
 
   return (
@@ -119,14 +125,20 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {project.shortDesc}
         </p>
 
-        {/* Action Bar (Live Demo + Credentials) */}
+        {/* Action Bar (live link is optional) */}
         <div className="glass-card p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center md:text-left w-full md:w-auto">
-            <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Live website</div>
-            <div className="text-sm font-bold text-[#0a192f] flex items-center justify-center md:justify-start gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              See it in your browser
-            </div>
+            {project.demoUrl ? (
+              <>
+                <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Live website</div>
+                <div className="text-sm font-bold text-[#0a192f] flex items-center justify-center md:justify-start gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  See it in your browser
+                </div>
+              </>
+            ) : (
+              <div className="text-sm font-bold text-[#0a192f]">Want something similar for your business?</div>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">

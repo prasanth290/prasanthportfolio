@@ -61,13 +61,14 @@ export async function POST(req: Request) {
         return NextResponse.json({ success: true, url: blob.url });
       } catch (blobError) {
         console.error("Vercel Blob upload failed:", blobError);
-        return NextResponse.json(
-          {
-            error:
-              "Image storage is not set up. In Vercel, open Storage → create a Blob store and connect it to this project, then redeploy.",
-          },
-          { status: 500 }
-        );
+        const reason = blobError instanceof Error ? blobError.message : "Unknown error";
+        // Only the logged-in admin gets this far, so the real reason is safe to show.
+        const error = /no blob credentials|no read-write token/i.test(reason)
+          ? "Image storage is not set up. In Vercel, open Storage → create a public Blob store and connect it to this project, then redeploy."
+          : /private/i.test(reason)
+            ? "The connected Blob store is private. In Vercel, open Storage → create a public Blob store, connect it to this project, then redeploy."
+            : `Image storage error: ${reason}`;
+        return NextResponse.json({ error }, { status: 500 });
       }
     }
 

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
@@ -91,6 +92,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
       },
     });
 
+    revalidatePath("/", "layout"); // show the change on the website now, not after the 5-minute cache
     return NextResponse.json({ success: true, project });
   } catch (error) {
     console.error("PUT /api/projects/[id] error:", error);
@@ -111,6 +113,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
     });
     console.log(`Prisma delete project ${id}: ${res.count} record(s) removed.`);
 
+    revalidatePath("/", "layout"); // show the change on the website now, not after the 5-minute cache
     return NextResponse.json({ success: true, message: "Project deleted successfully" });
   } catch (error) {
     console.error("DELETE /api/projects/[id] error:", error);

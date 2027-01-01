@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { prisma, getFilteredFallbackProjects } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
@@ -116,6 +117,7 @@ export async function POST(req: Request) {
       },
     });
 
+    revalidatePath("/", "layout"); // show the change on the website now, not after the 5-minute cache
     return NextResponse.json({ success: true, project });
   } catch (error) {
     console.error("POST /api/projects error:", error);

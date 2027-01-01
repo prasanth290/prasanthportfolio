@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { needsUnoptimized } from "@/lib/image-hosts";
 import Link from "next/link";
 import { Monitor, Tablet, Smartphone, ExternalLink, KeyRound, ShieldCheck, ArrowRight } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -115,6 +116,7 @@ export function DemoViewportSimulator({ project, priority = false }: { project: 
           >
             <Image
               src={project.coverImage}
+              unoptimized={needsUnoptimized(project.coverImage)}
               alt={`${project.title} (${deviceMode} view)`}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
