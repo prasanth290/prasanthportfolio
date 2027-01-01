@@ -1,5 +1,6 @@
 import { DEFAULT_PHONE } from "@/lib/site-defaults";
 import Link from "next/link";
+import { Markdown } from "@/components/ui/Markdown";
 import { ShieldCheck, ArrowLeft, Lock, EyeOff, FileText } from "lucide-react";
 import { getSafePageBySlug, getSafeSiteSettings, DEFAULT_PRIVACY_POLICY_PAGE } from "@/lib/db";
 
@@ -78,9 +79,7 @@ export default async function PrivacyPolicyPage() {
 
       {/* Main Content Render */}
       <div className="glass-card p-8 sm:p-10 rounded-3xl border border-slate-200/90 shadow-lg space-y-6 text-sm text-slate-700 leading-relaxed bg-white/95">
-        <div className="prose max-w-none text-slate-700 text-sm leading-relaxed whitespace-pre-line space-y-4">
-          {page.content}
-        </div>
+        <Markdown content={page.content} title={page.title} />
 
         {/* Quick Contact Footer Box */}
         <div className="pt-6 border-t border-slate-200">

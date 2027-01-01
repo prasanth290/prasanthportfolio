@@ -76,7 +76,7 @@ const SERVICES = [
     icon: CalendarCheck,
     title: "Booking & Custom Software",
     desc: "Appointment booking, billing, inventory, CRM — simple tools that replace notebooks, Excel and WhatsApp chaos.",
-    from: "Quote after call",
+    from: "Clinic website + booking ₹34,999. Others: quote after call",
   },
 ];
 
@@ -144,9 +144,9 @@ export default async function HomePage() {
             </h1>
 
             <p className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Get a fast, mobile-friendly website with Google &amp; Meta ads that bring real calls and
-              WhatsApp enquiries — all at one fixed price, starting from{" "}
-              <strong className="text-[#0a192f]">₹14,999</strong>.
+              Get a fast, mobile-friendly website built to bring calls and WhatsApp enquiries, at a fixed price from{" "}
+              <strong className="text-[#0a192f]">₹14,999</strong>. Want ads too? Website + Google or Meta ads setup
+              is <strong className="text-[#0a192f]">₹49,999</strong>.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Monitor, Tablet, Smartphone, ExternalLink, KeyRound, ShieldCheck, ArrowRight } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { realDemoCredentials } from "@/lib/demo-credentials";
 
 interface ProjectDemoItem {
   id: string;
@@ -20,6 +21,7 @@ interface ProjectDemoItem {
 
 export function DemoViewportSimulator({ project, priority = false }: { project: ProjectDemoItem; priority?: boolean }) {
   const [deviceMode, setDeviceMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
+  const demoCredentials = realDemoCredentials(project.demoCredentials);
   const techList = typeof project.techStack === "string" ? JSON.parse(project.techStack || "[]") : (project.techStack || []);
 
   const getContainerWidthClass = () => {
@@ -142,16 +144,16 @@ export function DemoViewportSimulator({ project, priority = false }: { project: 
         </div>
 
         {/* Demo Credentials Box */}
-        {project.demoCredentials && (
+        {demoCredentials && (
           <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-900 space-y-2">
             <div className="flex items-center justify-between text-xs font-bold text-amber-800">
               <div className="flex items-center gap-1.5">
                 <KeyRound className="w-4 h-4 text-amber-700" />
                 <span>PRE-CONFIGURED DEMO CREDENTIALS</span>
               </div>
-              <CopyButton textToCopy={project.demoCredentials} label="Copy Credentials" />
+              <CopyButton textToCopy={demoCredentials} label="Copy Credentials" />
             </div>
-            <p className="text-xs font-mono text-slate-700 break-all">{project.demoCredentials}</p>
+            <p className="text-xs font-mono text-slate-700 break-all">{demoCredentials}</p>
           </div>
         )}
       </div>

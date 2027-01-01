@@ -10,7 +10,7 @@ export const DEFAULT_FAQS: DefaultFAQ[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "Business websites start at ₹14,999 (up to 5 pages). A website with an admin panel, Google Business Profile and tracking is ₹29,999. Website + Google/Meta ads setup is ₹49,999. Online stores and custom software are quoted after a free call. The price is fixed before we start.",
+      "Business websites start at ₹14,999 (up to 5 pages). A website with an admin panel, Google Business Profile and tracking is ₹29,999. Website + Google/Meta ads setup is ₹49,999. A clinic website with online booking is ₹34,999. Online stores and custom software are quoted after a free call. The price is fixed before we start.",
   },
   {
     question: "How long will it take?",

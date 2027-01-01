@@ -59,6 +59,8 @@ export async function POST(req: Request) {
       utmMedium,
       utmTerm,
       gclid,
+      gbraid,
+      wbraid,
       pageUrl,
       website_hp,
       elapsedMs,
@@ -109,8 +111,11 @@ export async function POST(req: Request) {
       }
     }
 
+    const fromGoogleAds = Boolean(gclid || gbraid || wbraid);
     const attributionDetails = [
-      gclid ? `Google Click ID (gclid): ${gclid}` : "",
+      gclid ? `Google Click ID (gclid): ${String(gclid).slice(0, 200)}` : "",
+      gbraid ? `Google Click ID (gbraid): ${String(gbraid).slice(0, 200)}` : "",
+      wbraid ? `Google Click ID (wbraid): ${String(wbraid).slice(0, 200)}` : "",
       utmMedium ? `Medium: ${utmMedium}` : "",
       utmTerm ? `Keyword/Search Term: ${utmTerm}` : "",
       pageUrl ? `Page: ${String(pageUrl).slice(0, 200)}` : "",
@@ -126,7 +131,7 @@ export async function POST(req: Request) {
         projectType,
         budgetRange: budgetRange || null,
         message: message || "",
-        utmSource: utmSource || (gclid ? "google-ads" : null),
+        utmSource: utmSource || (fromGoogleAds ? "google-ads" : null),
         utmCampaign: utmCampaign || null,
         notes: attributionDetails || null,
         status: "NEW",
@@ -141,8 +146,9 @@ export async function POST(req: Request) {
       settings.notification_email || process.env.NOTIFICATION_EMAIL || settings.contact_email;
     if (resendApiKey) {
       try {
-        await fetch("https://api.resend.com/emails", {
+        const emailRes = await fetch("https://api.resend.com/emails", {
           method: "POST",
+          signal: AbortSignal.timeout(8000),
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${resendApiKey}`,
@@ -161,15 +167,30 @@ export async function POST(req: Request) {
               <p><strong>Phone / WhatsApp:</strong> ${escapeHtml(phone || "N/A")}</p>
               <p><strong>Project Type:</strong> ${escapeHtml(projectType)}</p>
               <p><strong>Budget Range:</strong> ${escapeHtml(budgetRange || "N/A")}</p>
-              <p><strong>Source:</strong> ${escapeHtml(utmSource || (gclid ? "google-ads" : "direct/organic"))} ${utmCampaign ? "/ " + escapeHtml(utmCampaign) : ""}</p>
+              <p><strong>Source:</strong> ${escapeHtml(utmSource || (fromGoogleAds ? "google-ads" : "direct/organic"))} ${utmCampaign ? "/ " + escapeHtml(utmCampaign) : ""}</p>
               <p><strong>Message:</strong></p>
               <p style="background: #f4f4f4; padding: 12px; border-radius: 6px;">${escapeHtml(message || "(none)")}</p>
             `,
           }),
         });
+        if (!emailRes.ok) {
+          throw new Error(`Resend returned ${emailRes.status}: ${(await emailRes.text()).slice(0, 300)}`);
+        }
       } catch (emailErr) {
-        console.warn("Failed to dispatch lead email notification:", emailErr);
+        console.error(`[leads] Email alert failed for lead ${lead.id}:`, emailErr);
+        // The lead is saved, so the visitor still sees success. Flag it in Admin → Leads.
+        const warning = "⚠ Email alert may not have been delivered (see Vercel logs)";
+        try {
+          await prisma.lead.update({
+            where: { id: lead.id },
+            data: { notes: [warning, attributionDetails].filter(Boolean).join(" | ") },
+          });
+        } catch (noteErr) {
+          console.error("[leads] Could not flag the failed email alert:", noteErr);
+        }
       }
+    } else {
+      console.warn(`[leads] RESEND_API_KEY is not set, so no email alert was sent for lead ${lead.id}.`);
     }
 
     return NextResponse.json({ success: true, leadId: lead.id });

@@ -1,6 +1,7 @@
 import { DEFAULT_PHONE } from "@/lib/site-defaults";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Markdown } from "@/components/ui/Markdown";
 import { ArrowLeft, FileText } from "lucide-react";
 import { getSafePageBySlug, getSafeSiteSettings } from "@/lib/db";
 
@@ -48,7 +49,7 @@ export default async function CustomDynamicPage({ params }: { params: Promise<{ 
           <FileText className="w-3.5 h-3.5" />
           <span>Custom Page</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0a192f] tracking-tight">
           {page.title}
         </h1>
         <p className="text-slate-400 text-xs sm:text-sm font-mono">
@@ -57,14 +58,12 @@ export default async function CustomDynamicPage({ params }: { params: Promise<{ 
       </div>
 
       {/* Main Content */}
-      <div className="glass-card p-8 sm:p-10 rounded-3xl border border-slate-800 space-y-6 text-sm text-slate-300 leading-relaxed">
-        <div className="prose prose-invert max-w-none text-slate-300 text-sm leading-relaxed whitespace-pre-line space-y-4">
-          {page.content}
-        </div>
+      <div className="glass-card p-8 sm:p-10 rounded-3xl border border-slate-200 space-y-6 text-sm text-slate-700 leading-relaxed">
+        <Markdown content={page.content} title={page.title} />
 
         {/* Footer Contact Box */}
-        <div className="pt-6 border-t border-slate-800/80">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs space-y-1 font-mono text-emerald-400">
+        <div className="pt-6 border-t border-slate-200">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 font-mono text-slate-800">
             <div>Prasanth – Web Developer & Digital Marketer</div>
             <div>Official Email: {developerEmail}</div>
             <div>Direct Phone: {developerPhone}</div>

@@ -84,6 +84,23 @@ export const PACKAGES = [
   },
 ] as const;
 
+/** Extra package shown only on the clinic landing page. Same GST, domain and support terms as above. */
+export const CLINIC_PACKAGE = {
+  id: "clinic",
+  name: "Clinic Website + Booking",
+  price: "₹34,999",
+  note: "one-time, incl. GST",
+  timeline: "Live in 10–14 days",
+  bestFor: "Clinics that want patients to book online",
+  features: [
+    "Everything in Business Website",
+    "Online appointment booking included",
+    "Separate days & time slots for each doctor",
+    "Dashboard of upcoming appointments",
+    "WhatsApp booking confirmations",
+  ],
+} as const;
+
 /** Optional from year 2 — year 1 domain & hosting are included in every package. */
 export const CARE_PLAN = {
   name: "Care Plan",

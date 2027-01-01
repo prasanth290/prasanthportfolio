@@ -1,10 +1,10 @@
 import { CheckCircle2, ShieldCheck } from "lucide-react";
-import { PACKAGES, CARE_PLAN, GUARANTEES } from "@/lib/site-defaults";
+import { PACKAGES, CLINIC_PACKAGE, CARE_PLAN, GUARANTEES } from "@/lib/site-defaults";
 
-type PackageId = (typeof PACKAGES)[number]["id"];
+type PackageId = (typeof PACKAGES)[number]["id"] | typeof CLINIC_PACKAGE.id;
 
 /**
- * The 3 fixed-price packages + care plan. Prices come from src/lib/site-defaults.ts.
+ * The 3 fixed-price packages + care plan. highlight="clinic" also adds the clinic package. Prices come from src/lib/site-defaults.ts.
  * `ctaHref` is where each "Get a Quote" button goes (e.g. "#lead-form" or "/contact").
  */
 export function PricingSection({
@@ -20,6 +20,8 @@ export function PricingSection({
   subtitle?: string;
   id?: string;
 }) {
+  // The clinic package sits before "Website + Leads", which keeps prices in ascending order.
+  const packages = highlight === "clinic" ? [...PACKAGES.slice(0, 2), CLINIC_PACKAGE, ...PACKAGES.slice(2)] : PACKAGES;
   return (
     <section id={id} className="bg-slate-50 border-y border-slate-200 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -27,8 +29,8 @@ export function PricingSection({
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f]">{title}</h2>
           <p className="text-sm text-slate-600">{subtitle}</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {PACKAGES.map((pkg) => {
+        <div className={`grid grid-cols-1 gap-6 items-stretch ${packages.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
+          {packages.map((pkg) => {
             const isHighlighted = pkg.id === highlight;
             const href = ctaHref.startsWith("#")
               ? ctaHref
@@ -44,7 +46,7 @@ export function PricingSection({
               >
                 {isHighlighted && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold whitespace-nowrap">
-                    Most popular
+                    {pkg.id === "clinic" ? "Best for clinics" : "Most popular"}
                   </span>
                 )}
                 <h3 className="text-lg font-bold text-[#0a192f]">{pkg.name}</h3>

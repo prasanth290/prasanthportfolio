@@ -131,7 +131,7 @@ export function QuickContactWidget({
                   <div className="text-xs font-bold text-[#0a192f] group-hover:text-amber-700 transition-colors">
                     Detailed Proposal Form
                   </div>
-                  <div className="text-[10px] text-slate-500">Fixed Cost & 18-Day SLA</div>
+                  <div className="text-[10px] text-slate-500">Free, fixed-price quote</div>
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

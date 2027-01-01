@@ -29,7 +29,7 @@ export interface LandingCampaign {
   subheadline: string;
   bullets: string[];
   projectType: string; // must match a PROJECT_TYPES value
-  highlightPackage: "starter" | "business" | "growth";
+  highlightPackage: "starter" | "business" | "growth" | "clinic";
   whatsappMessage: string;
   painPoints: { problem: string; solution: string }[];
   faqs: { q: string; a: string }[];
@@ -100,11 +100,11 @@ export const LANDING_CAMPAIGNS: Record<string, LandingCampaign> = {
     slug: "clinic-website",
     metaTitle: "Clinic & Doctor Website with Online Appointment Booking — {city}",
     metaDescription:
-      "Websites for clinics, dentists, physiotherapists and doctors with online appointment booking, WhatsApp and Google Maps. Fixed price from ₹29,999.",
+      "Websites for clinics, dentists, physiotherapists and doctors with online appointment booking, WhatsApp and Google Maps. ₹34,999 with booking included.",
     badge: "For Clinics & Doctors • {city}",
     headline: "Get More Patient Appointments with a Clinic Website That Books Online",
     subheadline:
-      "Built for clinics, dental practices, physiotherapy and specialist doctors in {city}. Patients find you on Google, see your doctors and timings, and book in a few taps.",
+      "Built for clinics, dental practices, physiotherapy and specialist doctors in {city}. Patients find you on Google, see your doctors and timings, and book in a few taps. ₹34,999 with online booking included.",
     bullets: [
       "Online appointment booking with WhatsApp confirmation",
       "Doctor profiles, treatments, timings & fees",
@@ -112,7 +112,7 @@ export const LANDING_CAMPAIGNS: Record<string, LandingCampaign> = {
       "Mobile-first — most patients book from their phone",
     ],
     projectType: "Booking System",
-    highlightPackage: "business",
+    highlightPackage: "clinic",
     whatsappMessage: "Hi Prasanth, I'm looking for a website with appointment booking for my clinic.",
     painPoints: [
       {
@@ -129,6 +129,10 @@ export const LANDING_CAMPAIGNS: Record<string, LandingCampaign> = {
       },
     ],
     faqs: [
+      {
+        q: "Is online booking included in the price?",
+        a: "Yes. The clinic package is ₹34,999 including GST, with the website and online appointment booking included.",
+      },
       {
         q: "Can patients pay online while booking?",
         a: "Yes, Razorpay or UPI payment can be added for consultation fees or advance booking. Payment gateway charges apply as per the provider.",

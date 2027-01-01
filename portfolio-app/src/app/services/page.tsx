@@ -70,7 +70,7 @@ const SERVICES = [
   {
     icon: CalendarCheck,
     title: "Booking & Custom Software",
-    price: "Quote after call",
+    price: "Clinics ₹34,999 · Others: quote",
     desc: "Replace notebooks, Excel sheets and WhatsApp chaos with a simple tool.",
     points: [
       "Appointment & table booking systems",

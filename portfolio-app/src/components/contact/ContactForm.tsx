@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Send, AlertCircle, Loader2 } from "lucide-react";
 import { trackLead } from "@/lib/track";
+import { readAdTracking } from "@/lib/ad-tracking";
 import { PROJECT_TYPES, BUDGET_RANGES } from "@/lib/site-defaults";
-
-const TRACKING_KEYS = ["utm_source", "utm_campaign", "utm_medium", "utm_term", "gclid", "fbclid"] as const;
 
 // Indian mobile: optional +91 / 0 prefix, then 10 digits starting 6-9.
 const IN_MOBILE_RE = /^(?:\+?91|0)?[6-9]\d{9}$/;
@@ -17,18 +16,6 @@ interface ContactFormProps {
   /** Recorded as the campaign when the visitor arrived without utm_campaign (e.g. "landing:clinic-website"). */
   source?: string;
   submitLabel?: string;
-}
-
-function readTracking(searchParams: URLSearchParams): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const key of TRACKING_KEYS) {
-    let val = searchParams.get(key) || "";
-    try {
-      if (!val) val = sessionStorage.getItem(`lead_${key}`) || "";
-    } catch {}
-    if (val) out[key] = val.slice(0, 200);
-  }
-  return out;
 }
 
 function ContactFormInner({ defaultProjectType, source, submitLabel }: ContactFormProps) {
@@ -56,18 +43,6 @@ function ContactFormInner({ defaultProjectType, source, submitLabel }: ContactFo
   // When the form appeared: bots submit instantly, people take a few seconds.
   const [startedAt] = useState(() => Date.now());
 
-  // Remember ad click IDs for the session so they survive clicking around before submitting.
-  useEffect(() => {
-    for (const key of TRACKING_KEYS) {
-      const val = searchParams.get(key);
-      if (val) {
-        try {
-          sessionStorage.setItem(`lead_${key}`, val);
-        } catch {}
-      }
-    }
-  }, [searchParams]);
-
   const update = (field: keyof typeof formData) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => setFormData((prev) => ({ ...prev, [field]: e.target.value }));
@@ -84,18 +59,20 @@ function ContactFormInner({ defaultProjectType, source, submitLabel }: ContactFo
 
     setLoading(true);
     try {
-      const t = readTracking(searchParams);
+      const t = readAdTracking();
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
           phone: cleanPhone,
-          utmSource: t.utm_source || (t.gclid ? "google-ads" : t.fbclid ? "meta-ads" : ""),
+          utmSource: t.utm_source || (t.gclid || t.gbraid || t.wbraid ? "google-ads" : t.fbclid ? "meta-ads" : ""),
           utmCampaign: t.utm_campaign || source || "",
           utmMedium: t.utm_medium || "",
           utmTerm: t.utm_term || "",
           gclid: t.gclid || "",
+          gbraid: t.gbraid || "",
+          wbraid: t.wbraid || "",
           pageUrl: typeof window !== "undefined" ? window.location.pathname : "",
           elapsedMs: Date.now() - startedAt,
         }),
@@ -105,7 +82,10 @@ function ContactFormInner({ defaultProjectType, source, submitLabel }: ContactFo
       if (!res.ok) throw new Error(data.error || "Could not send your enquiry.");
 
       // Conversion fires only after the lead is saved (not on /thank-you page views).
-      trackLead({ projectType: formData.projectType, budgetRange: formData.budgetRange, leadId: data.leadId });
+      // Submissions blocked as spam are not saved, so they must not count as conversions.
+      if (!String(data.leadId).endsWith("_blocked")) {
+        trackLead({ projectType: formData.projectType, budgetRange: formData.budgetRange, leadId: data.leadId });
+      }
       router.push(`/thank-you?type=${encodeURIComponent(formData.projectType)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again or WhatsApp me.");

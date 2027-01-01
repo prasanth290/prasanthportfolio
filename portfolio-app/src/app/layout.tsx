@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { QuickContactWidget } from "@/components/ui/QuickContactWidget";
 import { Analytics, GTM_ID } from "@/components/analytics/Analytics";
+import { AdClickCapture } from "@/components/analytics/AdClickCapture";
 import { getSafeSiteSettings } from "@/lib/db";
 import { getContactLinks } from "@/lib/contact-links";
 
@@ -52,7 +53,7 @@ const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Websites That Bring Customers to Your Business | GrowthSite",
-    description: "Business websites from ₹14,999 + Google & Meta ads setup. Fixed price, pay 50% after approval.",
+    description: "Business websites from ₹14,999. Website + Google or Meta ads setup from ₹49,999. Fixed price, pay 50% after approval.",
     siteName: "GrowthSite",
     locale: "en_IN",
     type: "website",
@@ -142,6 +143,7 @@ export default async function RootLayout({
           contactPhone={siteSettings.contact_phone || siteSettings.whatsapp_number}
           customMessage={siteSettings.whatsapp_message}
         />
+        <AdClickCapture />
         <Analytics settings={siteSettings} />
       </body>
     </html>

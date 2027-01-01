@@ -215,7 +215,7 @@ I may update these Terms from time to time. The "Last updated" date shows the la
 If you have any questions about these Terms, contact:
 - **Prasanth – Web Developer**
 - **Email:** [prasanthofficial08@gmail.com](mailto:prasanthofficial08@gmail.com)
-- **Phone:** +91 98765 43210
+- **Phone:** +91 89391 52556
 - **Location:** Chennai, Tamil Nadu, India`,
     },
   });
