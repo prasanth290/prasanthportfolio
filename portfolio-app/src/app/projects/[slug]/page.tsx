@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { isStockImage } from "@/lib/image-hosts";
 import { realDemoCredentials } from "@/lib/demo-credentials";
+import { Markdown } from "@/components/ui/Markdown";
 import { LightboxGallery } from "@/components/projects/LightboxGallery";
 
 export const revalidate = 300;
@@ -187,8 +188,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <h2 className="text-2xl font-bold text-[#0a192f] border-b border-slate-100 pb-4">
               About This Project
             </h2>
-            <div className="prose max-w-none text-slate-700 text-sm leading-relaxed whitespace-pre-line">
-              {project.fullDesc}
+            <div className="prose max-w-none text-slate-700 text-sm leading-relaxed">
+              <Markdown content={project.fullDesc} title={project.title} />
             </div>
           </div>
         </div>

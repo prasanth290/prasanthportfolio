@@ -1,19 +1,24 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Small, safe formatter for pages written in Admin → Pages. Supports headings (#), bullet lists (-),
+// Small, safe formatter for text written in Admin (pages and project descriptions). Supports headings (#), bullet lists (-),
 // **bold**, *italic* and [links](url). It builds React elements, so HTML in the text is never executed.
 
 const INLINE_RE = /\*\*(.+?)\*\*|\*([^*\n]+)\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
 const SAFE_URL_RE = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
 const LINK_CLASS = "text-amber-700 underline hover:text-amber-800 break-words";
 
+// Leftover ** without a partner is a typing mistake; visitors should not see it.
+function plain(text: string): string {
+  return text.replaceAll("**", "");
+}
+
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(INLINE_RE)) {
     const [raw, bold, italic, label, url] = m;
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(plain(text.slice(last, m.index)));
     const key = m.index;
     if (bold) out.push(<strong key={key} className="font-semibold text-[#0a192f]">{inline(bold)}</strong>);
     else if (italic) out.push(<em key={key}>{inline(italic)}</em>);
@@ -22,7 +27,7 @@ function inline(text: string): ReactNode[] {
     else out.push(<a key={key} href={url} className={LINK_CLASS}>{label}</a>);
     last = m.index + raw.length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(plain(text.slice(last)));
   return out;
 }
 
